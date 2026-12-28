@@ -1,0 +1,30 @@
+{"url":"https://www.changiairport.com/en/airport-guide/facilities-and-services/smoking-areas.html","checked":"2026-12-27","terminals":[
+{"id":"a-t1","name":"Changi Airport T1","lat":1.36180,"lng":103.99030,"public":[
+ ["L1 도착층 동쪽 도로변, 코치 승차장 근처","L1 Arrival Kerbside, East (near Coach Stand)"],
+ ["L2 출발층 동쪽 도로변, 5번 문 근처","L2 Departure Kerbside, East (near door 5)"],
+ ["L2 출발층 서쪽 도로변, 1번 문 근처","L2 Departure Kerbside, West (near door 1)"]],"transit":[
+ ["L2 동쪽, C16 게이트 근처","L2 East (near Gate C16)"],["L2 동쪽, D36 게이트 근처","L2 East (near Gate D36)"],
+ ["L2 서쪽 야외 데크, Quick Bites 근처","L2 West (Outdoor Deck near Quick Bites area)"],["L3 서쪽, 선인장 정원 근처","L3 West (near Cactus Garden)"],
+ ["L3 중앙, Snooze Lounge 근처","L3 Central (near Snooze Lounge)"]]},
+{"id":"a-t2","name":"Changi Airport T2","lat":1.35520,"lng":103.98900,"public":[
+ ["L1 도착층 남쪽 도로변, 엘리베이터 13/14 근처","L1 Arrival Kerbside, South (near Lift Lobby 13/14)"],
+ ["L1 도착층 북쪽 도로변, 엘리베이터 15/16 근처","L1 Arrival Kerbside, North (near Lift Lobby 15/16)"],
+ ["L2 출발층 북쪽 도로변, 엘리베이터 15/16 근처","L2 Departure Kerbside, North (near Lift Lobby 15/16)"]],"transit":[
+ ["L2 남쪽 탑승동, Pavilion Lounge","L2 South Finger Pier (Pavilion Lounge)"],["L2 남쪽, GST 환급 카운터 옆","L2 South (next to GST refund counters)"],
+ ["L3 남쪽, 해바라기 정원","L3 South (Sunflower Garden)"],["L2 북쪽 탑승동, Sanctuary Lounge","L2 North Finger Pier (Sanctuary Lounge)"],
+ ["L2 북쪽, 어린이 놀이터 옆","L2 North (next to Children's Play Area)"]]},
+{"id":"a-t3","name":"Changi Airport T3","lat":1.35600,"lng":103.98640,"public":[
+ ["L1 도착층 남쪽 도로변, 코치 승차장 근처","L1 Arrival Kerbside South (near Coach Stand)"],
+ ["L1 도착층 북쪽 도로변, 엘리베이터 PL12/13 근처","L1 Arrival Kerbside North (near Lift Lobby PL12/13)"],
+ ["L2 출발층 북쪽 도로변, 8번 문 근처","L2 Departure Kerbside North (near door 8)"],
+ ["L2 출발층 북쪽 도로변, 1번 문 근처","L2 Departure Kerbside North (near door 1)"]],"transit":[
+ ["L2 북쪽 실내, 나비 정원 맞은편","L2 North, indoor (opposite Butterfly Garden)"],["L2 남쪽 실내, A1~A8 게이트 근처 잉어 연못 맞은편","L2 South, indoor (Garden Terrace near Gate A1 to A8, opposite Koi Pond)"],
+ ["L2 남쪽 야외, A1~A8 게이트와 잉어 연못 옆","L2 South, outdoor (Garden Terrace next to Gate A1 to A8 and Koi Pond)"],
+ ["L2 남쪽 야외, A21 게이트 옆","L2 South, outdoor (next to Gate A21)"],["L2 북쪽 야외, B10 게이트 맞은편","L2 North, outdoor (opposite Gate B10)"]]},
+{"id":"a-t4","name":"Changi Airport T4","lat":1.33840,"lng":103.98330,"public":[
+ ["L1 도착층 북쪽 도로변, 코치 라운지 근처","L1 Arrival Kerbside North (near coach lounge)"],
+ ["L1 도착층 남쪽 도로변, 4번 문 근처","L1 Arrival Kerbside South (near door 4)"],
+ ["L2 출발층 남쪽 도로변, 6번 문 근처","L2 Departure Kerbside South (near door 6)"]],"transit":[
+ ["L2 북쪽, G4 게이트 근처","L2 North (near Gate G4)"],["L2 북쪽, Heritage 구역 근처","L2 North (near Heritage)"],
+ ["L2 북쪽 탑승동, G16 게이트 근처","L2 North Pier (near Gate G16)"],["L2M 북쪽, 엘리베이터 10/11 근처","L2M North (near Lift Lobby 10/11)"]]}
+]}

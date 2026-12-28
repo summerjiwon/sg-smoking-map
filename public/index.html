@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>싱가포르 흡연구역 지도</title>
+<meta name="claude:search" content="싱가포르 전역에서 담배를 피울 수 있는 곳을 찾는 지도. 오차드로드와 창이공항의 지정 흡연구역, 법으로 허용된 야외 주차장, 금연구역을 함께 보여준다. 역·동네·호텔을 검색하거나 지도를 누르면 가까운 순서로 나온다. 한국어와 영어. Singapore smoking area map, DSA finder, where to smoke.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffd100">
+<meta name="description" content="싱가포르 전역의 흡연 가능 장소와 금연구역 지도. Where you can and cannot smoke in Singapore.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="top"><h1 data-t="title">싱가포르 흡연구역 지도</h1><button id="lang" type="button">EN</button><claude-share></claude-share></div>
+  <div class="search">
+    <input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <button id="gps" type="button" data-t="gps">내 위치</button>
+    <ul id="hits" role="listbox" hidden></ul>
+  </div>
+</header>
+
+<main>
+  <div class="mapbox">
+    <div id="map" role="application"></div>
+    <button id="all" type="button" data-t="all">싱가포르 전체</button>
+    <p id="toast" role="status" hidden></p>
+  </div>
+
+  <section id="panel">
+    <div class="bar">
+      <div role="tablist">
+        <button role="tab" id="t-near" aria-controls="p-near" aria-selected="true" data-t="tabNear">가까운 곳</button>
+        <button role="tab" id="t-rule" aria-controls="p-rule" aria-selected="false" tabindex="-1" data-t="tabRule">흡연 규칙</button>
+      </div>
+      <button id="grow" type="button" aria-expanded="false"></button>
+    </div>
+
+    <div id="p-near" role="tabpanel" aria-labelledby="t-near">
+      <div id="regions"><h2 data-t="where">어디에서 찾을까요?</h2><p data-t="whereHelp"></p><div id="chips"></div></div>
+      <p class="from" id="from" hidden></p>
+      <p id="verdict" hidden></p>
+      <button id="tell" type="button" data-t="tell">흡연구역 제보하기</button>
+      <fieldset id="kinds"><legend data-t="legend">지도에 표시</legend>
+        <label><input id="k-official" type="checkbox" checked><i class="sw dsa"></i><span data-t="kOfficial"></span></label>
+        <label><input id="k-open" type="checkbox" checked><i class="sw open">P</i><span data-t="kOpen"></span></label>
+        <label><input id="k-reported" type="checkbox" checked><i class="sw rep"></i><span data-t="kReported"></span></label>
+        <span class="key"><i class="sw ban"></i><span data-t="kBan"></span></span>
+      </fieldset>
+      <ol id="list"></ol>
+      <button id="more" type="button" hidden data-t="more">더 보기</button>
+      <p class="src" id="src"></p>
+    </div>
+
+    <div id="p-rule" role="tabpanel" aria-labelledby="t-rule" hidden>
+      <div class="ko">
+        <h2>금지 장소에서 피우면 S$200</h2>
+        <p>현장 적발 시 S$200, 법원에서 유죄가 되면 최대 S$1,000입니다. 여행자도 똑같이 적용됩니다.</p>
+        <h2>피워도 되는 곳</h2>
+        <ul class="yes">
+          <li>지정 흡연구역(DSA), 흡연실, 승인된 식당 흡연 코너</li>
+          <li>지붕 없는 야외 공공장소와 보행로, 공터, 주택가의 트인 공간</li>
+          <li>야외 지상 주차장, 주차 빌딩의 지붕 없는 옥상층</li>
+          <li>자기 집 안</li>
+        </ul>
+        <p>오차드로드 금연구역 안에서는 지정 흡연구역만 됩니다. 건물주나 관리자가 따로 금연으로 정한 곳도 있으니 현장 표지판을 먼저 확인하세요.</p>
+        <h2>피우면 안 되는 곳</h2>
+        <ul class="no">
+          <li>실내와 대중교통 안. 아파트 복도, 계단, 엘리베이터, 1층 공용공간(void deck) 포함</li>
+          <li>상가와 사무실 등 건물의 출입구, 창문, 환기구에서 5m 이내</li>
+          <li>버스 정류장과 반경 5m 이내, 버스 터미널</li>
+          <li>지붕 있는 보행로, 육교, 지하보도, 지붕 있는 승하차장</li>
+          <li>공원, 정원, 자연보호구역, 저수지, 놀이터, 운동 공간</li>
+          <li>창이, 이스트코스트, 웨스트코스트, 셈바왕, 파시르리스, 코니아일랜드, 풍골, 실로소, 팔라완, 탄종 해변</li>
+          <li>학교와 주변 5m 이내, 병원 부지 전체, 커뮤니티센터, 경기장</li>
+          <li>수영장과 주변 5m 이내, 페리 터미널, 줄 서는 곳, 화장실</li>
+        </ul>
+        <h2>한국에서 가져갈 때 주의</h2>
+        <ul class="no">
+          <li>전자담배는 소지만 해도 불법이며 벌금은 최대 S$10,000입니다. 아이코스 같은 궐련형 전자담배도 금지 품목입니다.</li>
+          <li>일반 담배는 면세 한도가 없습니다. 한 갑이라도 입국할 때 세관에 신고하고 세금을 내야 합니다.</li>
+          <li>싱가포르 표준 포장 규격에 맞지 않는 담배는 압수될 수 있습니다.</li>
+          <li>만 21세 미만은 담배 구매, 소지, 흡연이 모두 금지입니다.</li>
+        </ul>
+        <h2>출처</h2>
+      </div>
+      <div class="en">
+        <h2>S$200 for smoking where it is banned</h2>
+        <p>The on-the-spot penalty is S$200. If convicted in court, the fine is up to S$1,000. Visitors are not exempt.</p>
+        <h2>Where you can smoke</h2>
+        <ul class="yes">
+          <li>Designated smoking areas (DSAs), smoking rooms and approved smoking corners at eateries</li>
+          <li>Unsheltered public spaces and walkways, vacant land, open spaces in housing estates</li>
+          <li>Surface car parks and the uncovered top deck of multi-storey car parks</li>
+          <li>Inside your own home</li>
+        </ul>
+        <p>Inside the Orchard Road No Smoking Zone, only DSAs are allowed. Owners can add their own no-smoking rules, so check the signs around you first.</p>
+        <h2>Where you cannot smoke</h2>
+        <ul class="no">
+          <li>Indoors and on public transport, including corridors, stairwells, lifts and void decks of housing blocks</li>
+          <li>Within 5m of entrances, windows and ventilation intakes of commercial and public buildings</li>
+          <li>Bus stops and anywhere within 5m of them, bus interchanges</li>
+          <li>Covered walkways, overhead bridges, underpasses, sheltered pick-up points</li>
+          <li>Parks, gardens, nature reserves, reservoirs, playgrounds and exercise areas</li>
+          <li>Changi, East Coast, West Coast, Sembawang, Pasir Ris, Coney Island, Punggol, Siloso, Palawan and Tanjong beaches</li>
+          <li>Schools and within 5m of them, hospital grounds, community centres, sports stadiums</li>
+          <li>Swimming pools and within 5m of them, ferry terminals, queues, toilets</li>
+        </ul>
+        <h2>Before you fly in</h2>
+        <ul class="no">
+          <li>Vapes are illegal even to possess, with fines of up to S$10,000. Heated tobacco such as IQOS is banned too.</li>
+          <li>There is no duty-free allowance for cigarettes. Declare even one pack at customs and pay the tax.</li>
+          <li>Packs that do not meet Singapore's standardised packaging rules can be seized.</li>
+          <li>Under 21s cannot buy, carry or smoke tobacco.</li>
+        </ul>
+        <h2>Sources</h2>
+      </div>
+      <ul class="links">
+        <li><a href="https://www.nea.gov.sg/service-and-information/smoking-prohibition/where-you-can-cant-smoke-singapore">NEA: Where you can &amp; cannot smoke</a></li>
+        <li><a href="https://www.changiairport.com/en/airport-guide/facilities-and-services/smoking-areas.html">Changi Airport: Smoking areas</a></li>
+        <li><a href="https://www.gov.sg/stopvaping-penalties/">gov.sg: Vaping penalties</a></li>
+        <li><a href="https://hsa.gov.sg/tobacco-regulation/vaping-enforcement">HSA: Prohibited tobacco products</a></li>
+        <li><a href="https://www.customs.gov.sg/at-customs/travel-rules-and-penalties/">Singapore Customs: Travel rules</a></li>
+        <li><a href="https://www.moh.gov.sg/newsroom/minimum-legal-age-for-tobacco-raised-to-21-years-old-from-1-january-2021/">MOH: Minimum legal age 21</a></li>
+      </ul>
+      <p class="ko">2026년 12월에 정리한 내용입니다. 규정은 바뀔 수 있으니 출국 전에 위 링크에서 다시 확인하세요. 이 앱은 정부 기관이 만든 것이 아닙니다.</p>
+      <p class="en">Compiled in December 2026. Rules change, so check the links above before you travel. This app is not made by any government agency.</p>
+    </div>
+  </section>
+</main>
+<dialog id="report" aria-labelledby="r-title">
+  <form id="r-form">
+    <h2 id="r-title"></h2>
+    <p id="r-at"></p>
+    <div id="r-fields">
+      <p id="r-warn" hidden></p>
+      <label id="r-place"><span data-t="repName"></span><input id="r-name" type="text" minlength="2" maxlength="60" required autocomplete="off"></label>
+      <fieldset id="r-prob" hidden disabled></fieldset>
+      <label><span data-t="repMore"></span><textarea id="r-note" rows="3" maxlength="240"></textarea></label>
+      <p class="dim" data-t="repPrivacy"></p>
+    </div>
+    <p id="r-msg" role="status"></p>
+    <div class="acts"><button id="r-send" type="submit"></button><button id="r-close" type="button" data-t="close">닫기</button></div>
+  </form>
+</dialog>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
