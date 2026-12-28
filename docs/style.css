@@ -122,6 +122,26 @@ a{color:var(--link)}
 #r-send{background:var(--yellow);border-color:#16171a;color:var(--on-yellow)}
 #r-send:disabled{opacity:.6}
 
+#why{display:block;margin-top:8px;min-height:40px;padding:0 14px;border:2px solid var(--ink);background:none;font-weight:700;font-size:15px}
+.far{padding:14px 16px;background:var(--hover)}
+.far p{margin:0 0 8px;font-weight:700}
+.far button{min-height:44px;padding:0 14px;border:2px solid var(--ink);background:none;font-weight:700;font-size:15px;text-align:start}
+#proof{width:min(560px,100vw);max-width:none;height:100dvh;max-height:none;margin:0 auto;overflow-y:auto;padding:18px 18px 24px;border:0;background:#fff;color:#16171a;color-scheme:light;font-size:17px;word-break:normal}
+#proof::backdrop{background:rgb(0 0 0/.55)}
+#proof h2{font-size:26px;line-height:1.2;margin:0 0 6px}
+#proof h3{font-size:18px;margin:20px 0 4px}
+#proof p{margin:6px 0;overflow-wrap:anywhere}
+#proof blockquote{margin:8px 0;padding:10px 14px;border:3px solid #16171a;background:#fff6cc}
+#proof blockquote.but{background:none;border-width:2px;font-size:15px}
+#proof blockquote ul{margin:4px 0;padding-left:20px}
+#proof blockquote li{font-weight:700}
+#proof a{color:#0b57c2}
+#proof .yes,#proof .nope{padding:10px 14px;border:3px solid #16171a}
+#proof .nope{border-color:#c4161c;color:#c4161c;font-weight:700}
+#proof .help{margin-top:20px;padding-top:10px;border-top:1px solid #dcdad3;font-size:15px;color:#3f4146;word-break:keep-all}
+#pf-gps,#pf-close{min-height:46px;padding:0 18px;border:3px solid #16171a;background:#fff;color:#16171a;font-weight:700}
+#pf-close{width:100%;margin-top:14px}
+
 @media(min-width:900px){
   header{grid-template-columns:minmax(0,1fr) 520px;align-items:center;padding:12px 20px}
   h1{font-size:34px}

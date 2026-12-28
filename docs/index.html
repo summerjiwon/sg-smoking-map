@@ -47,7 +47,7 @@
       <button id="tell" type="button" data-t="tell">흡연구역 제보하기</button>
       <fieldset id="kinds"><legend data-t="legend">지도에 표시</legend>
         <label><input id="k-official" type="checkbox" checked><i class="sw dsa"></i><span data-t="kOfficial"></span></label>
-        <label><input id="k-open" type="checkbox" checked><i class="sw open">P</i><span data-t="kOpen"></span></label>
+        <label><input id="k-open" type="checkbox"><i class="sw open">P</i><span data-t="kOpen"></span></label>
         <label><input id="k-reported" type="checkbox" checked><i class="sw rep"></i><span data-t="kReported"></span></label>
         <span class="key"><i class="sw ban"></i><span data-t="kBan"></span></span>
       </fieldset>
@@ -121,7 +121,10 @@
       </div>
       <ul class="links">
         <li><a href="https://www.nea.gov.sg/service-and-information/smoking-prohibition/where-you-can-cant-smoke-singapore">NEA: Where you can &amp; cannot smoke</a></li>
+        <li><a href="https://www.nea.gov.sg/media/news/news/index/enforcement-action-to-be-taken-against-those-smoking-at-newly-prohibited-places-from-1-october-2022">NEA: Parks and beaches with designated smoking areas</a></li>
         <li><a href="https://www.changiairport.com/en/airport-guide/facilities-and-services/smoking-areas.html">Changi Airport: Smoking areas</a></li>
+        <li><a href="https://www.sentosa.com.sg/en/smoking-prohibition-at-sentosa-beaches/">Sentosa: Designated smoking areas</a></li>
+        <li><a href="https://www.ntu.edu.sg/life-at-ntu/health-and-safety/policies/prohibition-of-smoking-on-ntu-campus-policy">NTU: Designated smoking areas</a></li>
         <li><a href="https://www.gov.sg/stopvaping-penalties/">gov.sg: Vaping penalties</a></li>
         <li><a href="https://hsa.gov.sg/tobacco-regulation/vaping-enforcement">HSA: Prohibited tobacco products</a></li>
         <li><a href="https://www.customs.gov.sg/at-customs/travel-rules-and-penalties/">Singapore Customs: Travel rules</a></li>
@@ -132,6 +135,11 @@
     </div>
   </section>
 </main>
+<dialog id="proof" aria-labelledby="pf-title" lang="en">
+  <h2 id="pf-title">Is smoking allowed here?</h2>
+  <div id="pf-body"></div>
+  <button id="pf-close" type="button" data-t="close">닫기</button>
+</dialog>
 <dialog id="report" aria-labelledby="r-title">
   <form id="r-form">
     <h2 id="r-title"></h2>

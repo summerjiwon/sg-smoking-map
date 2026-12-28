@@ -1,0 +1,22 @@
+{"checked":"2026-12-28","groups":[
+{"id":"ntu","note":"NTU policy, section 4.2, as of 15 October 2025","url":"https://www.ntu.edu.sg/life-at-ntu/health-and-safety/policies/prohibition-of-smoking-on-ntu-campus-policy","place":"NTU","areas":[
+ ["Hall 11","Hall 11의 56동과 Graduate Hall 1 사이 잔디밭","Grass area between Block 56 of Hall 11 and Graduate Hall 1",1.35533,103.68696],
+ ["Nanyang Executive Centre","Nanyang Executive Centre, Nanyang Meadows 96동 옆","Nanyang Executive Centre, next to Nanyang Meadows Block 96",1.35127,103.68798],
+ ["Hall 2","Hall 2의 7동 뒤 잔디밭","Grass area behind Block 7 of Hall 2",1.34873,103.68461],
+ ["North Spine","North Spine의 Student Activities Centre 뒤","Behind Student Activities Centre at North Spine",1.34744,103.68102],
+ ["CCEB","화학·화공·생명공학부(CCEB) 옆, Nanyang Drive 쪽 잔디밭","Grass area beside CCEB facing Nanyang Drive",1.34542,103.67906],
+ ["30 Nanyang Link","30 Nanyang Link의 40동 근처 잔디밭","Grass area near Block 40, 30 Nanyang Link",1.35043,103.68470]]},
+{"id":"sentosa","note":"Sentosa Development Corporation list","url":"https://www.sentosa.com.sg/en/smoking-prohibition-at-sentosa-beaches/","place":"Sentosa","areas":[
+ ["Beach Station Car Park, Palawan Green side","Beach Station 주차장 밖, Palawan Green 맞은편","Outside Beach Station Car Park, opposite Palawan Green",1.25042,103.81789],
+ ["Beach Station Car Park, Wings of Time side","Beach Station 주차장 밖, Wings of Time 맞은편","Outside Beach Station Car Park, opposite Wings of Time",1.25129,103.81748],
+ ["Sapphire Pavilion","Sapphire Pavilion 밖","Outside Sapphire Pavilion",1.25550,103.81289],
+ ["Siloso Point","Siloso Point, 실로소 해변 끝","Siloso Point, at the Siloso Beach end",1.25734,103.81122],
+ ["Palawan Beach suspension bridge","팔라완 해변 흔들다리 근처","Near the suspension bridge",1.24797,103.82143],
+ ["FOC Sentosa","FOC Sentosa 근처, Palawan East 화장실 맞은편","Near FOC Sentosa, opposite Palawan East Restrooms",1.24705,103.82480],
+ ["Palawan Kidz City","Palawan Kidz City 근처","Near Palawan Kidz City",1.25132,103.82019],
+ ["Tanjong Beach","탄종 해변 중간","Middle of Tanjong Beach",1.24165,103.82937],
+ ["Tanjong Beach Car Park","탄종 해변 주차장과 Tanjong Beach Club 사이","Between Tanjong Beach Car Park and Tanjong Beach Club",1.24424,103.82773]]}],
+"parks":{"url":"https://www.nparks.gov.sg/visit/when-visiting-parks/etiquette/parks-dos-donts","counts":"https://www.nea.gov.sg/media/news/news/index/enforcement-action-to-be-taken-against-those-smoking-at-newly-prohibited-places-from-1-october-2022","list":[
+ ["East Coast Park",10,1.30497,103.92708],["Changi Beach Park",3,1.38115,104.00250],["Pasir Ris Park",3,1.37908,103.95048],["West Coast Park",3,1.28835,103.77328],
+ ["Bishan-Ang Mo Kio Park",2,1.36059,103.84880],["Sembawang Park",1,1.46136,103.83615],["Jurong Central Park",1,1.33785,103.70768],["Marsiling Park",1,1.43726,103.76997],
+ ["Mount Faber Park",1,1.27182,103.81753],["Woodlands Waterfront Park",1,1.45315,103.78054],["Tanjong Pagar Park",1,1.27662,103.84584],["Raffles Place Park",1,1.28424,103.85148]]}}

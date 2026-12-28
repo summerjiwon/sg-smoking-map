@@ -1,5 +1,5 @@
-"""Overture parquet (scripts/pull_overture.py) -> public/data/*.json
-usage: build_basemap.py <parquet dir> <public/data dir>
+"""Overture parquet (scripts/pull_overture.py) -> docs/data/*.json
+usage: build_basemap.py <parquet dir> <docs/data dir>
 Writes base.json, minor.json, places.json, bans.json, tiles/ (buildings, paths, covered walkways, bus stops in 0.03 degree squares)
 and adds public surface car parks from OpenStreetMap to spots.json. Run fetch_official.py first."""
 import sys, os, re, json, math, shutil, collections, shapely
