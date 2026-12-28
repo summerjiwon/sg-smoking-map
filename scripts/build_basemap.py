@@ -101,6 +101,24 @@ for en, ko in ALIAS.items():
     if en not in idx: print('no place for', en); continue
     if en in by: by[en].append(ko)
     else: p = idx[en][0]; places.append([en, 'spot', round(p.y, 5), round(p.x, 5), ko])
+# A place's point is often on the street or at a bus stop. Move it into its own building, so the app can colour that building.
+# The building must carry the same name, hold the point, or be the nameless one right beside it. Otherwise the point stays.
+blds = []
+for r in rd('building', ['geometry', 'names']):
+    g = shapely.from_wkb(r['geometry'])
+    if sg.intersects(g): blds.append((max(getattr(g, 'geoms', [g]), key=lambda q: q.area), nm(r)))
+bt = STRtree([g for g, _ in blds]); plain = lambda s: re.sub(r'singapore|hotel|[^a-z0-9]', '', (s or '').lower()); moved = collections.Counter()
+for p in places:
+    if p[1] not in ('hotel', 'mall', 'spot'): continue
+    pt, me = shapely.Point(p[3], p[2]), plain(p[0]); near = sorted((blds[i][0].distance(pt), i) for i in bt.query(pt.buffer(.0023), 'intersects'))
+    size = lambda i: blds[i][0].area * 1.236e10
+    exact = [i for d, i in near if len(me) > 3 and plain(blds[i][1]) == me]; part = [i for d, i in near if d < .001 and len(plain(blds[i][1])) > 5 and (plain(blds[i][1]) in me or me in plain(blds[i][1]))]
+    # the largest one, as sheds and entrances often carry the name too
+    same = sorted([i for i in exact if size(i) > 300] or part or exact, key=size, reverse=True)
+    hit = same or [i for d, i in near if d == 0] or [i for d, i in near[:1] if d < .00025 and not blds[i][1]]
+    moved['name' if same else 'inside' if hit else 'left'] += 1
+    if hit: q = blds[hit[0]][0].representative_point(); p[2:4] = [round(q.y, 5), round(q.x, 5)]
+print('places moved into their building', dict(moved))
 with open(f'{OUT}/places.json', 'w') as f: f.write('[\n' + ',\n'.join(json.dumps(p, ensure_ascii=False) for p in places) + '\n]')
 print('places', collections.Counter(p[1] for p in places))
 
@@ -117,6 +135,13 @@ for n in ('landuse', 'water'):
         if g is None or g.is_empty or not sg.intersects(g) or (k == 'park' and nparks.intersection(g).area > .9 * g.area): continue
         g = fix(g, 2e-5)
         if g is not None and polys(g) is not None: bans.append(feat(polys(g), k=k, n=nm(r)))
+# Petrol stations: 30 m around each. Not in NEA's list, but nobody should light up there.
+# "Petrol stations" exactly on an HDB car park are its electric car chargers.
+fuel, hdb = [], shapely.MultiPoint([(s['lng'], s['lat']) for s in json.load(open(f'{OUT}/spots.json'))['spots'] if s['kind'] == 'open'])
+for r in rd('place', ['names', 'basic_category', 'confidence', 'geometry']):
+    n = nm(r) or ''; p = shapely.from_wkb(r['geometry'])
+    if re.match(r'(shell|esso|caltex|spc|sinopec|cnergy|smart energy)\b', n, re.I) and (r['confidence'] or 0) >= .75 and (r['basic_category'] in ('gas_station', 'fueling_station') or n == 'SPC') and sg.contains(p) and p.distance(hdb) > .0001 and all(p.distance(q) > .0005 for q, _ in fuel): fuel.append((p, n))
+bans += [feat(p.buffer(.00027, quad_segs=4), k='fuel', n=n) for p, n in fuel]
 save('bans', bans)
 print(collections.Counter(b['properties']['k'] for b in bans))
 

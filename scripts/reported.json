@@ -1,3 +1,4 @@
 [
- {"id":"r-peninsula","name":"Peninsula Excelsior Hotel","ko":"호텔 옆 흡연 코너","en":"Smoking corner by the hotel","lat":1.29173,"lng":103.85032}
+ {"id":"r-peninsula","name":"Peninsula Excelsior Hotel","ko":"호텔 옆 흡연 코너","en":"Smoking corner by the hotel","lat":1.29173,"lng":103.85032},
+ {"id":"r-doubletree-rq","approx":3,"name":"DoubleTree smoking area","ko":"호텔 야외 흡연구역 (위치는 프런트에 문의)","en":"Hotel's outdoor smoking area (ask the front desk where)","lat":1.28819,"lng":103.83738,"url":"https://www.hilton.com/en/hotels/sindidi-doubletree-singapore-robertson-quay/hotel-info/"}
 ]

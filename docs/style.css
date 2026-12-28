@@ -29,6 +29,7 @@ claude-share{--claude-color:#16171a;--claude-background:transparent}
 #hits{position:absolute;inset:50px 0 auto;margin:0;padding:0;list-style:none;background:var(--bg);color:var(--ink);border:3px solid var(--on-yellow);max-height:min(320px,50dvh);overflow-y:auto}
 #hits li{padding:10px 12px;display:flex;justify-content:space-between;gap:12px;cursor:pointer;min-height:44px}
 #hits li[aria-selected=true],#hits li:hover{background:var(--hover)}
+#hits a{color:var(--ink);font-weight:700;white-space:nowrap}
 #hits small{color:var(--dim);flex:none;font-size:14px}
 
 main{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,46%)}
@@ -39,6 +40,13 @@ main.big{grid-template-rows:minmax(0,1fr) minmax(0,82%)}
 #all{position:absolute;left:10px;top:10px;z-index:2;height:44px;padding:0 14px;border:3px solid #16171a;background:#fff;color:#16171a;font-weight:700;font-size:15px}
 #toast{position:absolute;inset:12px 12px auto;margin:0;padding:10px 14px;background:var(--on-yellow);color:#fff;z-index:3;font-size:15px}
 .here{width:22px;height:22px;border-radius:50%;background:#0b57c2;border:4px solid #fff;box-shadow:0 0 0 2px #0b57c2}
+.flag{display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:2}
+.flag b{max-width:210px;padding:6px 10px;background:#0b57c2;color:#fff;border:2px solid #fff;box-shadow:0 0 0 1px #16171a;font-size:14px;line-height:1.3;font-weight:700;text-align:center;overflow-wrap:anywhere}
+.flag i{width:0;height:0;border:8px solid transparent;border-top:12px solid #0b57c2;border-bottom:0}
+#place{margin:0 0 12px;padding:12px 14px;border:3px solid #0b57c2}
+#place .act{padding:0}
+#place h2{margin:0;font-size:19px;line-height:1.3;overflow-wrap:anywhere}
+#place p{margin:2px 0 10px;color:var(--dim);font-size:15px;overflow-wrap:anywhere}
 
 #panel{background:var(--bg);overflow-y:auto;overscroll-behavior:contain;border-top:3px solid var(--ink)}
 .bar{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 16px}

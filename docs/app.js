@@ -13,7 +13,8 @@ const TEXT = {
     search: '역, 동네, 호텔 검색', where: '어디에서 찾을까요?', whereHelp: '지역을 고르거나, 검색하거나, 지도를 누르세요.', legend: '지도에 표시',
     kOfficial: '지정 흡연구역', kOpen: '야외 주차장', kReported: '비공식 정보', kBan: '금연구역', more: '더 보기',
     from: n => `<b>${n}</b>에서 직선거리로 가까운 순서입니다. 지도를 누르면 위치가 바뀝니다.`,
-    walk: m => `도보 약 ${m}분`, directions: '길찾기', photo: '현장 사진', official: '공식 안내', approx: ['', '공식 목록에는 설명만 있고 좌표가 없습니다. 핀은 설명에 나온 건물이나 장소에 찍었으니 근처에서 표지판을 찾으세요.', '공원 안의 정확한 위치는 공개되어 있지 않습니다. 국립공원청은 주차장 근처나 공원 외곽에 있다고 안내합니다. 표지판이 있는 구역에서만 피울 수 있습니다.'], copy: '좌표 복사', copied: '복사했습니다',
+    fromPlace: '아래 목록은 이곳에서 직선거리로 가까운 순서입니다. 지도를 누르면 위치가 바뀝니다.', inPlace: ['이 건물 안은 금연입니다', '출입구에서 5m 이상 떨어진 야외로 나가세요.'], gmap: '구글 지도에서 보기', gshop: '주변 편의점', gfind: '구글 지도에서 찾아보기', wide: '가까운 흡연구역까지 보기',
+    walk: m => `도보 약 ${m}분`, directions: '길찾기', photo: '현장 사진', official: '공식 안내', approx: ['', '공식 목록에는 설명만 있고 좌표가 없습니다. 핀은 설명에 나온 건물이나 장소에 찍었으니 근처에서 표지판을 찾으세요.', '공원 안의 정확한 위치는 공개되어 있지 않습니다. 국립공원청은 주차장 근처나 공원 외곽에 있다고 안내합니다. 표지판이 있는 구역에서만 피울 수 있습니다.', '호텔 안내에 야외 흡연구역이 있다고 나옵니다. 정확한 자리는 공개되어 있지 않으니 프런트에 물어보세요. 투숙객 전용일 수 있습니다.'], copy: '좌표 복사', copied: '복사했습니다',
     roof: '주차 빌딩의 지붕 없는 옥상층', ground: '야외 지상 주차장', osm: '야외 주차장 (OpenStreetMap)',
     openNote: '환경청이 흡연 허용 장소로 안내하는 유형입니다. 전용 흡연구역은 아니니 지붕 아래와 건물 출입구 5m 이내는 피하고, 금연 표지판이 있으면 따르세요.',
     repNote: '공식 자료에 없는 장소입니다. 지금은 없어졌을 수 있으니 현장 표지판을 꼭 확인하세요.', public: '누구나 이용 가능한 구역', transit: '출국 심사 후 환승 구역',
@@ -28,7 +29,7 @@ const TEXT = {
     prob: { gone: '흡연 장소가 없어졌어요', banned: '금연 표지판이 있어요', moved: '위치가 달라요', other: '다른 문제예요' }, repWarn: z => `이 지점은 앱에서 "${z}"로 나옵니다. 흡연구역 표지판이 있을 때만 제보해 주세요.`, repPrivacy: '확인한 뒤에 지도에 반영합니다. 이름이나 연락처는 적지 마세요.', send: '보내기', sending: '보내는 중', close: '닫기',
     sent: { ok: '보냈습니다. 고맙습니다. 확인한 뒤에 반영합니다.', bad_text: '장소 이름은 2자에서 60자 사이로 적어 주세요.', bad_place: '싱가포르 안쪽 위치만 제보할 수 있습니다.', fail: '보내지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.' },
     kind: { mrt: 'MRT 역', mall: '쇼핑몰', hotel: '호텔', airport: '공항', area: '지역', spot: '명소', official: '흡연구역', open: '주차장', reported: '비공식' },
-    v: { orchard: ['오차드로드 금연구역 안', '길거리에서 피우면 벌금입니다. 아래 지정 흡연구역으로 가세요.'], park: ['공원 금연구역 안', '공원 안 지정 흡연구역으로 가거나 공원 밖으로 나가세요.'], school: ['학교 부지 안', '학교와 주변 5m는 금연입니다. 대학은 교내 지정 흡연구역에서만 됩니다.'], hospital: ['병원 부지 안', '병원 부지 전체가 금연입니다.'],
+    v: { orchard: ['오차드로드 금연구역 안', '길거리에서 피우면 벌금입니다. 아래 지정 흡연구역으로 가세요.'], park: ['공원 금연구역 안', '공원 안 지정 흡연구역으로 가거나 공원 밖으로 나가세요.'], fuel: ['주유소 바로 옆', '불이 날 위험이 있으니 피우지 마세요. 주유소에서 완전히 벗어나세요.'], school: ['학교 부지 안', '학교와 주변 5m는 금연입니다. 대학은 교내 지정 흡연구역에서만 됩니다.'], hospital: ['병원 부지 안', '병원 부지 전체가 금연입니다.'],
       sport: ['경기장 안', '경기장 부지는 금연입니다.'], play: ['놀이터 안', '놀이터와 운동 공간은 금연입니다.'], water: ['저수지 금연구역 안', '저수지에서는 피울 수 없습니다.'], building: ['건물 안으로 보입니다', '실내는 금연입니다. 출입구에서 5m 이상 떨어진 야외로 나가세요.'],
       cover: ['지붕 있는 보행로나 육교로 보입니다', '지붕 있는 통로, 육교, 지하보도는 금연입니다.'], bus: ['버스 정류장 5m 이내', '정류장에서 5m 넘게 떨어지세요.'], none: ['표시된 금연구역 밖', '지붕 없는 야외는 대체로 가능합니다. 건물 출입구와 버스 정류장 5m 이내, 지붕 있는 통로는 금지입니다.'] },
   },
@@ -37,7 +38,8 @@ const TEXT = {
     search: 'Search station, area or hotel', where: 'Where are you headed?', whereHelp: 'Pick an area, search, or tap the map.', legend: 'Show on map',
     kOfficial: 'Designated areas', kOpen: 'Open car parks', kReported: 'Unofficial', kBan: 'No smoking', more: 'Show more',
     from: n => `Closest to <b>${n}</b> in a straight line. Tap the map to move the starting point.`,
-    walk: m => `about ${m} min walk`, directions: 'Directions', photo: 'Photo', official: 'Official page', approx: ['', 'The official list describes this place in words, without coordinates. The pin is on the landmark it names, so look for the sign nearby.', 'The exact spots in the park are not published. NParks says they are near car parks or away from the main park area. Smoke only inside the signed area.'], copy: 'Copy coordinates', copied: 'Copied',
+    fromPlace: 'The list below is in order of straight-line distance from here. Tap the map to move the starting point.', inPlace: ['No smoking inside this building', 'Go outside, at least 5m from the entrance.'], gmap: 'Open in Google Maps', gshop: 'Convenience stores nearby', gfind: 'Look in Google Maps', wide: 'Show nearest smoking areas',
+    walk: m => `about ${m} min walk`, directions: 'Directions', photo: 'Photo', official: 'Official page', approx: ['', 'The official list describes this place in words, without coordinates. The pin is on the landmark it names, so look for the sign nearby.', 'The exact spots in the park are not published. NParks says they are near car parks or away from the main park area. Smoke only inside the signed area.', 'The hotel says it has an outdoor smoking area but does not say where. Ask the front desk. It may be for guests only.'], copy: 'Copy coordinates', copied: 'Copied',
     roof: 'Uncovered top deck of a multi-storey car park', ground: 'Surface car park', osm: 'Surface car park (OpenStreetMap)',
     openNote: 'NEA lists this type of place as one where smoking is allowed. It is not a dedicated smoking area: stay out from under shelter, keep 5m from building entrances, and follow any no-smoking signs.',
     repNote: 'This place is not in official data and may be gone. Check the signs on site.', public: 'Public area, open to anyone', transit: 'Transit area, after immigration',
@@ -52,7 +54,7 @@ const TEXT = {
     prob: { gone: 'The smoking spot is gone', banned: 'There is a no-smoking sign', moved: 'It is in a different place', other: 'Something else' }, repWarn: z => `The app shows this point as "${z}". Report it only if there is a smoking area sign.`, repPrivacy: 'Reports are checked before they go on the map. Please leave out names and contact details.', send: 'Send', sending: 'Sending', close: 'Close',
     sent: { ok: 'Sent. Thank you. It will be checked before it goes on the map.', bad_text: 'Use 2 to 60 characters for the name.', bad_place: 'Only places in Singapore can be reported.', fail: 'Could not send. Check your connection and try again.' },
     kind: { mrt: 'MRT', mall: 'Mall', hotel: 'Hotel', airport: 'Airport', area: 'Area', spot: 'Landmark', official: 'Smoking area', open: 'Car park', reported: 'Unofficial' },
-    v: { orchard: ['Inside the Orchard Road No Smoking Zone', 'Smoking on the street is an offence here. Use one of the designated areas below.'], park: ['Inside a no-smoking park', 'Use a designated smoking area in the park, or leave the park.'], school: ['Inside school grounds', 'Schools and the 5m around them are smoke-free. Universities allow only their designated areas.'], hospital: ['Inside hospital grounds', 'The whole compound is smoke-free.'],
+    v: { orchard: ['Inside the Orchard Road No Smoking Zone', 'Smoking on the street is an offence here. Use one of the designated areas below.'], park: ['Inside a no-smoking park', 'Use a designated smoking area in the park, or leave the park.'], fuel: ['Right by a petrol station', 'Do not smoke here: fire risk. Move well away from the station.'], school: ['Inside school grounds', 'Schools and the 5m around them are smoke-free. Universities allow only their designated areas.'], hospital: ['Inside hospital grounds', 'The whole compound is smoke-free.'],
       sport: ['Inside a stadium', 'Stadium grounds are smoke-free.'], play: ['Inside a playground', 'Playgrounds and exercise areas are smoke-free.'], water: ['Inside a no-smoking reservoir', 'Smoking is banned at reservoirs.'], building: ['This looks like the inside of a building', 'Indoors is smoke-free. Go outside, at least 5m from the entrance.'],
       cover: ['This looks like a covered walkway or bridge', 'Covered walkways, overhead bridges and underpasses are smoke-free.'], bus: ['Within 5m of a bus stop', 'Move more than 5m away from the stop.'], none: ['Outside the marked no-smoking areas', 'Unsheltered outdoor space is generally fine. Stay 5m from building entrances and bus stops, and out of covered walkways.'] },
   },
@@ -126,10 +128,15 @@ function lineGap(p, l) {
   }
   return best;
 }
+// A building is filed under the square its centre is in, so near an edge look across it too.
+async function buildingsAt(p) {
+  const d = .0015, ks = new Map([[0, 0], [-d, -d], [-d, d], [d, -d], [d, d]].map(([x, y]) => cellOf(p.lng + x, p.lat + y)).map(c => [c.join(), c]));
+  return (await Promise.all([...ks.values()].map(c => getCell(...c)))).flatMap(c => c ? c.blds.filter(b => inPoly(p, b.rings)) : []);
+}
 async function judge(p) {
   const z = zoneAt(p); if (z) return z;
   const c = await getCell(...cellOf(p.lng, p.lat)); if (!c) return 'none';
-  if (c.blds.some(b => inPoly(p, b.rings))) return 'building';
+  if ((await buildingsAt(p)).length) return 'building';
   if (c.cover.some(l => lineGap(p, l) < 2.5)) return 'cover';
   if (c.bus.some(b => metres(p, { lng: b[0], lat: b[1] }) <= 5)) return 'bus';
   return 'none';
@@ -137,7 +144,7 @@ async function judge(p) {
 async function verdict() {
   if (!ref || !zones.length) { $('verdict').hidden = true; return; }
   const at = ref, k = await judge(at); if (at !== ref) return;
-  const [h, x] = t('v')[k];
+  const [h, x] = k === 'building' && isPlace(at) ? t('inPlace') : t('v')[k];
   $('verdict').className = k === 'none' ? 'ok' : 'no'; $('verdict').dataset.k = k; $('verdict').hidden = false;
   const html = `<b>${h}</b> ${x}${at.k === 'gps' && at.acc > 25 ? `<br>${t('rough')}` : ''}${k === 'none' ? `<button type="button" id="why">${t('proofOk')}</button>` : ''}`;
   if ($('verdict').dataset.html !== html) { $('verdict').dataset.html = html; $('verdict').innerHTML = html; }
@@ -169,12 +176,15 @@ function style() {
       bans: { type: 'geojson', data: 'data/bans.json', tolerance: .2 },
       near: { type: 'geojson', data: nearData, tolerance: .2 },
       acc: { type: 'geojson', data: accData() },
+      target: { type: 'geojson', data: targetData() },
       spots: { type: 'geojson', data: spotData() },
     },
     layers: [
       { id: 'sea', type: 'background', paint: { 'background-color': c.sea } },
       ...['other', 'land', 'wood', 'park', 'water'].map(n => ({ id: n, type: 'fill', source: 'base', filter: k(n), paint: { 'fill-color': c[n], 'fill-antialias': false } })),
       { id: 'build', type: 'fill', source: 'near', minzoom: 14, filter: k('b'), paint: { 'fill-color': c.build, 'fill-outline-color': d ? '#43464d' : '#cbc3b0' } },
+      { id: 'target', type: 'fill', source: 'target', paint: { 'fill-color': d ? '#6ea8ff' : '#0b57c2', 'fill-opacity': .38 } },
+      { id: 'target-edge', type: 'line', source: 'target', layout: line, paint: { 'line-color': d ? '#6ea8ff' : '#0b57c2', 'line-width': 3.5 } },
       { id: 'path', type: 'line', source: 'near', minzoom: 15, filter: k('path'), layout: line, paint: { 'line-color': c.path, 'line-width': ['match', ['get', 'c'], 1, 3, 1.4] } },
       { id: 'ban-park', type: 'fill', source: 'zones', minzoom: 11.5, filter: k('park'), paint: { 'fill-pattern': 'hatch', 'fill-opacity': .5 } },
       { id: 'ban-osm', type: 'fill', source: 'bans', minzoom: 12.5, paint: { 'fill-pattern': 'hatch', 'fill-opacity': .5 } },
@@ -190,7 +200,7 @@ function style() {
       { id: 'rail', type: 'line', source: 'base', minzoom: 11, filter: k('rail'), paint: { 'line-color': c.rail, 'line-width': 1.6, 'line-dasharray': [3, 2] } },
       { id: 'road-name', type: 'symbol', source: 'base', minzoom: 14, filter: k('road'), layout: label(13, { 'symbol-placement': 'line', 'text-field': ['get', 'n'], 'symbol-spacing': 320 }), paint: { ...halo(c.text, 1.6), 'text-opacity': .85 } },
       { id: 'minor-name', type: 'symbol', source: 'minor', minzoom: 15.5, layout: label(12, { 'symbol-placement': 'line', 'text-field': ['get', 'n'] }), paint: { ...halo(c.text, 1.5), 'text-opacity': .75 } },
-      { id: 'build-name', type: 'symbol', source: 'near', minzoom: 16, filter: ['all', k('b'), ['has', 'n']], layout: label(12, { 'text-field': ['get', 'n'], 'text-max-width': 8 }), paint: halo(c.text, 1.4) },
+      { id: 'build-name', type: 'symbol', source: 'near', minzoom: 16, filter: nameFilter(), layout: label(12, { 'text-field': ['get', 'n'], 'text-max-width': 8 }), paint: halo(c.text, 1.4) },
       // how far off the GPS may be, to scale
       { id: 'acc', type: 'circle', source: 'acc', paint: { 'circle-color': '#0b57c2', 'circle-opacity': .14, 'circle-stroke-color': '#0b57c2', 'circle-stroke-width': 1, 'circle-stroke-opacity': .5, 'circle-radius': ['interpolate', ['exponential', 2], ['zoom'], 0, ['*', ['get', 'a'], 1.2776e-5], 22, ['*', ['get', 'a'], 53.586]] } },
       { id: 'dots-open', type: 'circle', source: 'spots', maxzoom: 14, filter: ['==', ['get', 'o'], 1], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 1.4, 11, 2.2, 14, 5.5], 'circle-color': '#1668c7', 'circle-stroke-color': '#fff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 11, 0, 13, 1.2] } },
@@ -225,11 +235,11 @@ function hatch() {
   return x.getImageData(0, 0, s, s);
 }
 
-let map = null, here = null;
+let map = null, here = null, flag = null;
 const island = () => map?.fitBounds(ISLAND, { padding: 10 });
 function startMap() {
   map = new maplibregl.Map({
-    container: 'map', style: style(), ...(ref ? { center: [ref.lng, ref.lat], zoom: 14.6 } : { bounds: ISLAND, fitBoundsOptions: { padding: 10 } }),
+    container: 'map', style: style(), ...(ref ? { center: [ref.lng, ref.lat], zoom: isPlace(ref) ? 17 : 14.6 } : { bounds: ISLAND, fitBoundsOptions: { padding: 10 } }),
     minZoom: 8.5, maxZoom: 19, maxBounds: [[103.35, 1.0], [104.3, 1.68]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false,
   });
   map.touchZoomRotate.disableRotation();
@@ -240,7 +250,9 @@ function startMap() {
     else if (/^(dsa|rep|open)/.test(e.id)) map.addImage(e.id, pin(e.id), { pixelRatio: 2 });
   });
   const dot = document.createElement('div'); dot.className = 'here';
-  here = new maplibregl.Marker({ element: dot }); placeHere();
+  here = new maplibregl.Marker({ element: dot });
+  const sign = document.createElement('div'); sign.className = 'flag'; sign.append(document.createElement('b'), document.createElement('i'));
+  flag = new maplibregl.Marker({ element: sign, anchor: 'bottom' }); placeHere(); showTarget();
   const near = pt => map.queryRenderedFeatures([[pt.x - 12, pt.y - 12], [pt.x + 12, pt.y + 12]], { layers: ['pick', 'pins', 'dots', 'pins-open', ...(map.getZoom() > 12.5 ? ['dots-open'] : [])].filter(l => map.getLayer(l)) })[0];
   map.on('click', e => {
     const f = near(e.point);
@@ -251,7 +263,7 @@ function startMap() {
     else { setRef({ k: 'tap', lat: e.lngLat.lat, lng: e.lngLat.lng }, map.getZoom() < 13); if (telling) openReport(); }
   });
   map.on('mousemove', e => { map.getCanvas().style.cursor = near(e.point) ? 'pointer' : ''; });
-  map.on('moveend', loadView);
+  map.on('moveend', loadView); map.on('load', showTarget);
   map.on('dragstart', () => { follow = false; gpsLabel(); });
   const retheme = () => map.setStyle(style());
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
@@ -259,7 +271,24 @@ function startMap() {
   themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 }
 const accData = () => ({ type: 'FeatureCollection', features: ref?.k === 'gps' && ref.acc ? [{ type: 'Feature', properties: { a: ref.acc }, geometry: { type: 'Point', coordinates: [ref.lng, ref.lat] } }] : [] });
-function placeHere() { map?.getSource('acc')?.setData(accData()); if (!here) return; if (ref) here.setLngLat([ref.lng, ref.lat]).addTo(map); else here.remove(); }
+// A searched hotel, mall or sight: colour its building and put its name on it.
+const isPlace = r => ['hotel', 'mall', 'spot'].includes(r?.k);
+let target = null;
+const targetData = () => ({ type: 'FeatureCollection', features: target ? [{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: target.rings } }] : [] });
+const nameFilter = () => ['all', ['==', ['get', 'k'], 'b'], ['has', 'n'], ['!=', ['get', 'n'], target?.n || '']];
+const shortName = () => lang === 'ko' && koName(ref.raw) || ref.raw;
+async function showTarget() {
+  const at = ref, b = isPlace(at) ? (await buildingsAt(at).catch(() => []))[0] ?? null : null;
+  if (at !== ref) return null;
+  target = b; map?.getSource('target')?.setData(targetData()); if (map?.getLayer('build-name')) map.setFilter('build-name', nameFilter());
+  return b;
+}
+function placeHere() {
+  map?.getSource('acc')?.setData(accData()); if (!here) return;
+  const p = isPlace(ref);
+  if (ref && !p) here.setLngLat([ref.lng, ref.lat]).addTo(map); else here.remove();
+  if (p) { flag.getElement().firstChild.textContent = shortName(); flag.setLngLat([ref.lng, ref.lat]).addTo(map); } else flag.remove();
+}
 const refreshPins = () => { map?.getSource('spots')?.setData(spotData()); };
 const markPick = () => { if (map?.getLayer('pick')) map.setFilter('pick', ['==', ['get', 'id'], picked ?? '']); };
 
@@ -268,13 +297,21 @@ const blurb = s => s.kind === 'open' ? t(s.src || (s.t === 'roof' ? 'roof' : 'gr
 function details(s) {
   const groups = s.items ? ['public', 'transit'].map(a => `<li class="hd">${t(a)}</li>` + s.items.filter(i => i.a === a).map(i => `<li>${esc(i[lang])}</li>`).join('')).join('') : '';
   const link = (u, l) => /^https:\/\//.test(u || '') ? `<a target="_blank" rel="noopener" href="${esc(u)}">${l}</a>` : '';
-  return `${groups ? `<ul class="items">${groups}</ul>` : ''}${s.kind === 'open' ? `<p class="note">${t('openNote')}</p>` : s.kind === 'reported' ? `<p class="note">${t('repNote')}</p>` : s.approx ? `<p class="note">${t('approx')[s.approx]}</p>` : ''}
+  return `${groups ? `<ul class="items">${groups}</ul>` : ''}${s.kind === 'open' ? `<p class="note">${t('openNote')}</p>` : s.kind === 'reported' && !s.approx ? `<p class="note">${t('repNote')}</p>` : s.approx ? `<p class="note">${t('approx')[s.approx]}</p>` : ''}
     <div class="act"><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}&travelmode=walking">${t('directions')}</a>${s.kind === 'open' ? `<button type="button" data-proof="${esc(s.id)}">${t('proofBtn')}</button>` : ''}${link(s.photo, t('photo'))}${link(s.url, t('official'))}<button type="button" data-copy="${s.lat}, ${s.lng}">${t('copy')}</button>${CAN_REPORT ? `<button type="button" data-wrong="${esc(s.id)}">${t('wrong')}</button>` : ''}</div>`;
 }
+const gmaps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(/singapore/i.test(q) ? q : q + ' Singapore');
+function card() {
+  $('place').hidden = !isPlace(ref); if (!isPlace(ref)) return;
+  const ko = lang === 'ko' && koName(ref.raw), a = (q, l) => `<a target="_blank" rel="noopener" href="${esc(gmaps(q))}">${l}</a>`;
+  $('place').innerHTML = `<h2>${esc(shortName())}</h2><p>${ko ? esc(ref.raw) + ', ' : ''}${t('kind')[ref.k]}</p>
+    <div class="act">${a(ref.raw, t('gmap'))}${a('convenience store near ' + ref.raw, t('gshop'))}<button type="button" id="wide">${t('wide')}</button></div>`;
+}
+$('place').addEventListener('click', e => { if (e.target.id === 'wide') fitNear(ref); });
 function draw() {
-  $('regions').hidden = !!ref; $('from').hidden = !ref; $('all').hidden = false;
+  $('regions').hidden = !!ref; $('from').hidden = !ref; card(); $('all').hidden = false;
   if (!ref) { $('list').innerHTML = ''; $('more').hidden = true; $('verdict').hidden = true; return; }
-  $('from').innerHTML = t('from')(esc(refName()) + (live !== null && ref.k === 'gps' && ref.at ? `</b>${t('live')(Math.round(ref.acc), ref.at)}<b>` : '')); verdict();
+  $('from').innerHTML = isPlace(ref) ? t('fromPlace') : t('from')(esc(refName()) + (live !== null && ref.k === 'gps' && ref.at ? `</b>${t('live')(Math.round(ref.acc), ref.at)}<b>` : '')); verdict();
   const focus = document.activeElement?.closest?.('#list li')?.dataset.id;
   const all = visible().map(s => ({ ...s, m: metres(ref, s) })).sort((a, b) => a.m - b.m);
   let top = all.slice(0, shown);
@@ -291,7 +328,7 @@ function draw() {
 function pick(id, scroll) {
   const s = spots.find(x => x.id === id); if (!s) return;
   follow = false; gpsLabel();
-  if (!ref) setRef({ raw: s.name, k: 'spot', lat: s.lat, lng: s.lng }, false);
+  if (!ref) setRef({ raw: s.name, k: 'pin', lat: s.lat, lng: s.lng }, false);
   if (!$('k-' + s.kind).checked) { $('k-' + s.kind).checked = true; refreshPins(); }
   picked = picked === id && !scroll ? null : id; markPick();
   if (picked) map?.easeTo({ center: [s.lng, s.lat], zoom: Math.max(map.getZoom(), 16) });
@@ -303,11 +340,18 @@ function setRef(r, move = true) {
   ref = r; shown = PAGE; if (r?.k !== 'gps') picked = null; store.set('ref', r); markPick(); placeHere();
   tab('near'); draw(); $('panel').scrollTop = 0;
   if (!r) return island();
-  if (move && map) {
-    const n = visible().map(s => ({ s, m: metres(r, s) })).sort((a, b) => a.m - b.m).slice(0, 3).filter(x => x.m < 3000);
-    const b = new maplibregl.LngLatBounds([r.lng, r.lat], [r.lng, r.lat]); n.forEach(x => b.extend([x.s.lng, x.s.lat]));
-    map.fitBounds(b, { padding: 60, maxZoom: 16 });
-  }
+  const seen = showTarget();
+  if (move && map) seen.then(b => {
+    if (ref !== r) return;
+    if (!b) return isPlace(r) ? map.easeTo({ center: [r.lng, r.lat], zoom: 17 }) : fitNear(r);
+    const box = new maplibregl.LngLatBounds(); b.rings[0].forEach(c => box.extend(c));
+    map.fitBounds(box, { padding: { top: 110, bottom: 50, left: 50, right: 50 }, maxZoom: 17 });
+  });
+}
+function fitNear(r) {
+  const n = visible().map(s => ({ s, m: metres(r, s) })).sort((a, b) => a.m - b.m).slice(0, 3).filter(x => x.m < 3000);
+  const b = new maplibregl.LngLatBounds([r.lng, r.lat], [r.lng, r.lat]); n.forEach(x => b.extend([x.s.lng, x.s.lat]));
+  map?.fitBounds(b, { padding: isPlace(r) ? { top: 90, bottom: 50, left: 115, right: 115 } : 60, maxZoom: 16 });
 }
 $('list').addEventListener('click', e => {
   const copy = e.target.closest('[data-copy]');
@@ -327,22 +371,25 @@ $('chips').addEventListener('click', e => { const p = places.find(x => x[0] === 
 let hits = [], cur = -1;
 function score(name, q) { const n = name.toLowerCase(), i = n.indexOf(q); return i < 0 ? 99 : (i ? (/[\s@(-]/.test(n[i - 1]) ? 2 : 4) : 0) + n.length / 100; }
 const RANK = { mrt: 0, area: .5, spot: .5, airport: .8, mall: 1, hotel: 1.2, official: 1.5, reported: 2, open: 3 };
+const BRANDS = { 더블트리: 'doubletree', 힐튼: 'hilton', 콘래드: 'conrad', 메리어트: 'marriott', 메리엇: 'marriott', 쉐라톤: 'sheraton', 웨스틴: 'westin', 하얏트: 'hyatt', 안다즈: 'andaz', 인터컨티넨탈: 'intercontinental', 홀리데이인: 'holiday inn', 크라운플라자: 'crowne plaza', 샹그릴라: 'shangri', 노보텔: 'novotel', 이비스: 'ibis', 머큐어: 'mercure', 풀만: 'pullman', 소피텔: 'sofitel', 페어몬트: 'fairmont', 스위소텔: 'swiss', 리츠칼튼: 'ritz', 포시즌스: 'four seasons', 만다린: 'mandarin', 파크로열: 'parkroyal', 팬퍼시픽: 'pan pacific', 칼튼: 'carlton', 퓨라마: 'furama', 푸라마: 'furama', 래플스: 'raffles', 로버트슨키: 'robertson quay', 클락키: 'clarke quay', 오차드: 'orchard', 센토사: 'sentosa', 창이: 'changi', 부기스: 'bugis', 싱가포르: 'singapore', 호텔: '', 바이: '' };
+const english = q => Object.entries(BRANDS).sort((a, b) => b[0].length - a[0].length).reduce((x, [k, e]) => x.replaceAll(k, ` ${e} `), q.replace(/홀리데이 인/, '홀리데이인').replace(/리츠 칼튼/, '리츠칼튼').replace(/로버트슨 키/, '로버트슨키').replace(/클락 키/, '클락키')).split(/[\s,]+/).filter(Boolean);
 function find(q) {
   q = q.trim().toLowerCase().replace(/\s*(mrt|역)$/, ''); if (!q) return [];
+  const words = english(q), all = n => words.length && words.every(w => n.includes(w)) ? 3 + n.length / 100 : 99;
   return [...places, ...spots.map(s => [s.name, s.kind, s.lat, s.lng, , s.id])]
-    .map(p => { const s = Math.min(score(p[0], q), p[4] ? score(p[4], q) : 99, p[4] ? score(p[4].replace(/\s/g, ''), q.replace(/\s/g, '')) : 99); return { p, s: s + RANK[p[1]] }; })
+    .map(p => { const s = Math.min(score(p[0], q), all(p[0].toLowerCase()), p[4] ? score(p[4], q) : 99, p[4] ? score(p[4].replace(/\s/g, ''), q.replace(/\s/g, '')) : 99); return { p, s: s + RANK[p[1]] }; })
     .filter(x => x.s < 90).sort((a, b) => a.s - b.s).slice(0, 12).map(x => x.p);
 }
 function drawHits() {
   const open = $('q').value.trim() !== '';
   $('hits').hidden = !open; $('q').setAttribute('aria-expanded', open);
-  $('hits').innerHTML = hits.map((h, i) => `<li role="option" id="h${i}" data-i="${i}" aria-selected="${i === cur}"><span>${lang === 'ko' && h[4] ? `${esc(h[4])} (${esc(h[0])})` : esc(h[0])}</span><small>${t('kind')[h[1]]}</small></li>`).join('') || `<li>${t('noHit')}</li>`;
+  $('hits').innerHTML = hits.map((h, i) => `<li role="option" id="h${i}" data-i="${i}" aria-selected="${i === cur}"><span>${lang === 'ko' && h[4] ? `${esc(h[4])} (${esc(h[0])})` : esc(h[0])}</span><small>${t('kind')[h[1]]}</small></li>`).join('') || `<li>${t('noHit')} <a target="_blank" rel="noopener" href="${esc(gmaps($('q').value.trim()))}">${t('gfind')}</a></li>`;
   $('q').setAttribute('aria-activedescendant', cur >= 0 ? 'h' + cur : '');
 }
 function choose(h) {
   if (!h) return;
   $('q').value = ''; hits = []; cur = -1; drawHits(); $('q').blur();
-  if (h[5]) { setRef({ raw: h[0], k: 'spot', lat: h[2], lng: h[3] }, false); pick(h[5], true); } else setRef(placeRef(h));
+  if (h[5]) { setRef({ raw: h[0], k: 'pin', lat: h[2], lng: h[3] }, false); pick(h[5], true); } else setRef(placeRef(h));
 }
 $('q').addEventListener('input', () => { hits = find($('q').value); cur = hits.length ? 0 : -1; drawHits(); });
 $('q').addEventListener('keydown', e => {
@@ -494,7 +541,7 @@ function speak() {
   document.documentElement.lang = lang; document.title = t('title');
   for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t);
   $('q').placeholder = t('search'); $('q').setAttribute('aria-label', t('search')); $('map').setAttribute('aria-label', t('title'));
-  gpsLabel(); proof();
+  gpsLabel(); proof(); placeHere();
   $('r-prob').innerHTML = `<legend>${t('probWhat')}</legend>` + Object.entries(t('prob')).map(([k, v]) => `<label><input type="radio" name="what" value="${k}" required>${v}</label>`).join('');
   $('lang').textContent = lang === 'ko' ? 'EN' : '한국어'; $('lang').lang = lang === 'ko' ? 'en' : 'ko'; growText();
   $('chips').innerHTML = REGIONS.map(([n, en]) => `<button type="button" data-n="${esc(n)}">${esc((lang === 'ko' && koName(n)) || en || n)}</button>`).join('');
@@ -511,7 +558,9 @@ try { startMap(); } catch (e) { console.error(e); map = null; toast(t('noMap'));
 Promise.all(['spots', 'places', 'zones', 'bans', 'tiles/index'].map(n => load(`data/${n}.json`))).then(([s, p, z, b, i]) => {
   spots = s.spots; meta = s; places = p; have = new Set(i);
   zones = [...z.features, ...b.features].map(f => ({ k: f.properties.k, polys: f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates }));
-  speak(); refreshPins(); loadView();
+  // A place saved by an older version may have an older position.
+  const now = isPlace(ref) && places.find(x => x[0] === ref.raw); if (now) store.set('ref', ref = placeRef(now));
+  speak(); refreshPins(); loadView(); showTarget();
   loadReports().catch(e => console.warn('No visitor reports:', e.message));
 }).catch(e => { console.error(e); $('list').innerHTML = `<li class="none">${t('noData')}</li>`; });
 // Pick up live location where it was left, but never trigger the permission question on opening.

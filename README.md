@@ -7,6 +7,9 @@
 - 실시간 위치는 HTTPS에서만 동작합니다. 위치는 기기 안에서만 쓰고, 방문자가 제보를 보낼 때만 그 지점의 좌표를 저장합니다.
 - 화면이나 데이터를 바꾸면 `docs/sw.js`의 캐시 이름 숫자를 올립니다.
 
+## 검색
+호텔, 쇼핑몰, 명소를 고르면 그 건물을 파랗게 칠하고 이름표를 붙입니다. `build_basemap.py`가 장소의 위치를 자기 건물 안으로 옮겨 둡니다. 건물을 확신할 수 없는 곳은 원래 지점에 이름표만 나옵니다. 한글 호텔 브랜드 이름은 `docs/app.js`의 `BRANDS`에서 관리합니다. 구글 지도는 링크로만 열고, API 키는 쓰지 않습니다.
+
 ## 허용 근거 화면
 야외 주차장 상세와 "표시된 금연구역 밖" 판정에서 열립니다. NEA 안내문 원문(영어, 2026년 12월 28일 확인), 주차장의 HDB 등록 정보, 현재 좌표·오차·시각을 보여 줍니다. 금연구역 안이거나 그 주차장에서 150m 넘게 떨어져 있으면 근거가 되지 않는다고 표시합니다. **벌금을 막아 준다는 보장은 없습니다.** NEA 안내문이 바뀌면 `docs/app.js`의 `SAYS`와 `NEA_READ`를 고칩니다.
 
@@ -22,9 +25,9 @@
 ## 데이터
 | 파일 | 내용 | 출처 |
 |---|---|---|
-| `spots.json` | 지정 흡연구역 127곳: 오차드 52, 창이공항 32(터미널별 핀 4개), 공원 28(공원별 핀 12개), 센토사 9, 난양공대 6. 비공식 28곳. 야외 주차장 2,314곳(처음에는 꺼져 있음) | NEA, HDB (data.gov.sg), 창이공항, NParks, 센토사, NTU 홈페이지, OpenStreetMap |
+| `spots.json` | 지정 흡연구역 127곳: 오차드 52, 창이공항 32(터미널별 핀 4개), 공원 28(공원별 핀 12개), 센토사 9, 난양공대 6. 비공식 29곳. 야외 주차장 2,313곳(처음에는 꺼져 있음) | NEA, HDB (data.gov.sg), 창이공항, NParks, 센토사, NTU 홈페이지, OpenStreetMap |
 | `zones.json` | 오차드로드 금연구역, NParks 공원 금연구역 | NEA, NParks (data.gov.sg) |
-| `bans.json` | 학교, 병원, 경기장, 놀이터, 그 밖의 공원, 저수지 | OpenStreetMap |
+| `bans.json` | 학교, 병원, 경기장, 놀이터, 그 밖의 공원, 저수지, 주유소 173곳(반경 30m) | OpenStreetMap, Overture Maps |
 | `tiles/` | 0.03도 칸별 건물, 보행로, 지붕 있는 통로, 버스 정류장 | OpenStreetMap, Overture Maps |
 | `base.json` `minor.json` `places.json` | 도로, 공원, 역, 동네, 호텔, 쇼핑몰, 한글 지명 | OpenStreetMap, Overture Maps |
 
@@ -43,4 +46,6 @@ python scripts/fetch_official.py                      # 흡연구역, 금연구�
 mkdir -p raw && cd raw && python ../scripts/pull_overture.py divarea infra water landuse land segment place building && cd ..
 python scripts/build_basemap.py raw docs/data       # 베이스맵
 ```
-비공식 제보 장소는 `scripts/reported.json`에서 관리합니다. 공식 구역과 60m 이내로 겹치면 자동으로 빠집니다.
+주유소는 NEA 금연 목록에 있는 곳이 아니라 화재 위험 때문에 넣은 경고입니다.
+
+비공식 제보 장소는 `scripts/reported.json`에서 관리합니다. 더블트리 로버트슨키 호텔의 흡연구역은 검색 결과에 인용된 호텔 안내를 근거로 했고, 자리는 확인하지 못했습니다. 공식 구역과 60m 이내로 겹치면 자동으로 빠집니다.
