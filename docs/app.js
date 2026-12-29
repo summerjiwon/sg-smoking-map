@@ -9,9 +9,9 @@ const store = {
 // ---------- words ----------
 const TEXT = {
   ko: {
-    title: '싱가포르 흡연구역 지도', gps: '내 위치', gpsBusy: '찾는 중', gpsStop: '실시간 끄기', gpsBack: '내 위치로', live: (a, h) => ` (실시간, 오차 약 ${a}m, ${h} 기준)`, rough: 'GPS 오차가 커서 판정이 틀릴 수 있습니다. 하늘이 트인 곳에서 잠시 기다려 주세요.', dirs: ['북쪽', '북동쪽', '동쪽', '남동쪽', '남쪽', '남서쪽', '서쪽', '북서쪽'], all: '싱가포르 전체', tabNear: '가까운 곳', tabRule: '흡연 규칙', grow: '크게 보기', shrink: '지도 보기',
+    title: '싱가포르 흡연구역 지도', gps: '내 위치', gpsBusy: '찾는 중', gpsStop: '실시간 끄기', gpsBack: '내 위치로', live: (a, h) => ` (실시간, 오차 약 ${a}m, ${h} 기준)`, rough: 'GPS 오차가 커서 판정이 틀릴 수 있습니다. 하늘이 트인 곳에서 잠시 기다려 주세요.', dirs: ['북쪽', '북동쪽', '동쪽', '남동쪽', '남쪽', '남서쪽', '서쪽', '북서쪽'], all: '<i>싱가포르 </i>전체', tabNear: '가까운 곳', tabRule: '흡연 규칙', grow: '크게 보기', shrink: '지도 보기',
     search: '역, 동네, 호텔 검색', where: '어디에서 찾을까요?', whereHelp: '지역을 고르거나, 검색하거나, 지도를 누르세요.', legend: '지도에 표시',
-    kOfficial: '지정 흡연구역', kOpen: '야외 주차장', kReported: '비공식 정보', kBan: '금연구역', more: '더 보기',
+    kOfficial: '지정 흡연구역', kOpen: '야외 주차장', kReported: '비공식 정보', kBan: '금연구역', kShop: '편의점, 마트', mBus: '버스 정류장', mFuel: '주유소', more: '더 보기',
     from: n => `<b>${n}</b>에서 직선거리로 가까운 순서입니다. 지도를 누르면 위치가 바뀝니다.`,
     fromPlace: '아래 목록은 이곳에서 직선거리로 가까운 순서입니다. 지도를 누르면 위치가 바뀝니다.', inPlace: ['이 건물 안은 금연입니다', '출입구에서 5m 이상 떨어진 야외로 나가세요.'], gmap: '구글 지도에서 보기', gshop: '주변 편의점', gfind: '구글 지도에서 찾아보기', wide: '가까운 흡연구역까지 보기',
     walk: m => `도보 약 ${m}분`, directions: '길찾기', photo: '현장 사진', official: '공식 안내', approx: ['', '공식 목록에는 설명만 있고 좌표가 없습니다. 핀은 설명에 나온 건물이나 장소에 찍었으니 근처에서 표지판을 찾으세요.', '공원 안의 정확한 위치는 공개되어 있지 않습니다. 국립공원청은 주차장 근처나 공원 외곽에 있다고 안내합니다. 표지판이 있는 구역에서만 피울 수 있습니다.', '호텔 안내에 야외 흡연구역이 있다고 나옵니다. 정확한 자리는 공개되어 있지 않으니 프런트에 물어보세요. 투숙객 전용일 수 있습니다.'], copy: '좌표 복사', copied: '복사했습니다',
@@ -23,7 +23,7 @@ const TEXT = {
     tapped: '지도에서 고른 위치', mine: '내 위치', empty: '표시할 장소가 없습니다. 위에서 표시 항목을 켜 주세요.', noHit: '찾은 곳이 없습니다. 영문 이름으로도 검색해 보세요.',
     noGps: '위치를 가져올 수 없습니다. 지도를 누르거나 가까운 역을 검색해 주세요.', abroad: '지금은 싱가포르 밖에 있습니다. 가려는 역이나 동네를 검색해 보세요.', sea: '싱가포르 육지 안쪽을 눌러 주세요.',
     noMap: '이 브라우저에서는 지도를 그릴 수 없습니다. 목록은 그대로 쓸 수 있습니다.', noData: '데이터를 불러오지 못했습니다. 새로고침해 주세요.',
-    src: (m, c, r) => `지정 흡연구역 ${m.dsa + m.airport + m.parks + m.sentosa + m.ntu}곳: 오차드로드 ${m.dsa}곳(환경청 NEA, ${m.updated}), 창이공항 ${m.airport}곳, 공원 ${m.parks}곳(NEA 2022년 목록), 센토사 ${m.sentosa}곳, 난양공대 ${m.ntu}곳. 비공식 ${r}곳: OpenStreetMap 등록 장소와 방문자 제보. 야외 주차장 ${c}곳: 주택개발청(HDB) 자료와 OpenStreetMap. 싱가포르 전체의 공식 흡연구역 목록은 공개되어 있지 않아 빠진 곳이 있습니다. 금연구역: NEA, 국립공원청(NParks), OpenStreetMap. 정부 자료는 data.gov.sg에서 받았습니다. 현장 표지판을 우선하세요. 정부 기관이 만든 앱이 아닙니다.`,
+    src: (m, c, r) => `지정 흡연구역 ${m.dsa + m.airport + m.parks + m.sentosa + m.ntu}곳: 오차드로드 ${m.dsa}곳(환경청 NEA, ${m.updated}), 창이공항 ${m.airport}곳, 공원 ${m.parks}곳(NEA 2022년 목록), 센토사 ${m.sentosa}곳, 난양공대 ${m.ntu}곳. 비공식 ${r}곳: OpenStreetMap 등록 장소와 방문자 제보. 야외 주차장 ${c}곳: 주택개발청(HDB) 자료와 OpenStreetMap. 싱가포르 전체의 공식 흡연구역 목록은 공개되어 있지 않아 빠진 곳이 있습니다. 금연구역: NEA, 국립공원청(NParks), OpenStreetMap. 편의점과 마트: 큰 체인만 표시하며 문을 닫은 곳이 섞여 있을 수 있습니다(Overture Maps). 정부 자료는 data.gov.sg에서 받았습니다. 현장 표지판을 우선하세요. 정부 기관이 만든 앱이 아닙니다.`,
     tell: '흡연구역 제보하기', tellTap: '제보할 지점을 지도에서 눌러 주세요.', tellZoom: '지도를 확대했습니다. 정확한 지점을 한 번 더 눌러 주세요.', wrong: '정보가 틀려요', fromUser: '방문자 제보',
     repTitle: '흡연구역 제보', probTitle: '틀린 정보 알리기', repAt: { gps: '위치: 지금 내 위치 (파란 점)', tap: '위치: 지도에서 누른 지점 (파란 점)' }, repName: '장소 이름', repNameEg: '예: 라우파삿 동쪽 출입구 옆', repMore: '설명 (선택)', repMoreEg: '찾아가는 방법, 재떨이나 표지판이 있는지', probWhat: '무엇이 틀렸나요?',
     prob: { gone: '흡연 장소가 없어졌어요', banned: '금연 표지판이 있어요', moved: '위치가 달라요', other: '다른 문제예요' }, repWarn: z => `이 지점은 앱에서 "${z}"로 나옵니다. 흡연구역 표지판이 있을 때만 제보해 주세요.`, repPrivacy: '확인한 뒤에 지도에 반영합니다. 이름이나 연락처는 적지 마세요.', send: '보내기', sending: '보내는 중', close: '닫기',
@@ -34,9 +34,9 @@ const TEXT = {
       cover: ['지붕 있는 보행로나 육교로 보입니다', '지붕 있는 통로, 육교, 지하보도는 금연입니다.'], bus: ['버스 정류장 5m 이내', '정류장에서 5m 넘게 떨어지세요.'], none: ['표시된 금연구역 밖', '지붕 없는 야외는 대체로 가능합니다. 건물 출입구와 버스 정류장 5m 이내, 지붕 있는 통로는 금지입니다.'] },
   },
   en: {
-    title: 'Singapore Smoking Map', gps: 'Near me', gpsBusy: 'Locating', gpsStop: 'Stop live', gpsBack: 'Recentre', live: (a, h) => ` (live, within about ${a}m, at ${h})`, rough: 'GPS is not precise right now, so this may be wrong. Wait a moment under open sky.', dirs: ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'], all: 'All of Singapore', tabNear: 'Nearby', tabRule: 'Rules', grow: 'Expand', shrink: 'Show map',
+    title: 'Singapore Smoking Map', gps: 'Near me', gpsBusy: 'Locating', gpsStop: 'Stop live', gpsBack: 'Recentre', live: (a, h) => ` (live, within about ${a}m, at ${h})`, rough: 'GPS is not precise right now, so this may be wrong. Wait a moment under open sky.', dirs: ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'], all: 'All<i> of Singapore</i>', tabNear: 'Nearby', tabRule: 'Rules', grow: 'Expand', shrink: 'Show map',
     search: 'Search station, area or hotel', where: 'Where are you headed?', whereHelp: 'Pick an area, search, or tap the map.', legend: 'Show on map',
-    kOfficial: 'Designated areas', kOpen: 'Open car parks', kReported: 'Unofficial', kBan: 'No smoking', more: 'Show more',
+    kOfficial: 'Designated areas', kOpen: 'Open car parks', kReported: 'Unofficial', kBan: 'No smoking', kShop: 'Convenience stores, supermarkets', mBus: 'Bus stop', mFuel: 'Petrol station', more: 'Show more',
     from: n => `Closest to <b>${n}</b> in a straight line. Tap the map to move the starting point.`,
     fromPlace: 'The list below is in order of straight-line distance from here. Tap the map to move the starting point.', inPlace: ['No smoking inside this building', 'Go outside, at least 5m from the entrance.'], gmap: 'Open in Google Maps', gshop: 'Convenience stores nearby', gfind: 'Look in Google Maps', wide: 'Show nearest smoking areas',
     walk: m => `about ${m} min walk`, directions: 'Directions', photo: 'Photo', official: 'Official page', approx: ['', 'The official list describes this place in words, without coordinates. The pin is on the landmark it names, so look for the sign nearby.', 'The exact spots in the park are not published. NParks says they are near car parks or away from the main park area. Smoke only inside the signed area.', 'The hotel says it has an outdoor smoking area but does not say where. Ask the front desk. It may be for guests only.'], copy: 'Copy coordinates', copied: 'Copied',
@@ -48,7 +48,7 @@ const TEXT = {
     tapped: 'the point you tapped', mine: 'your location', empty: 'Nothing to show. Turn on a category above.', noHit: 'No match. Try another spelling.',
     noGps: 'Could not get your location. Tap the map or search for a station nearby.', abroad: 'You are outside Singapore. Search for the station or area you are going to.', sea: 'Tap a point on land in Singapore.',
     noMap: 'This browser cannot draw the map. The list still works.', noData: 'Could not load the data. Please refresh the page.',
-    src: (m, c, r) => `${m.dsa + m.airport + m.parks + m.sentosa + m.ntu} designated smoking areas: ${m.dsa} on Orchard Road (NEA, ${m.updated}), ${m.airport} at Changi Airport, ${m.parks} in parks (NEA list of 2022), ${m.sentosa} on Sentosa and ${m.ntu} at NTU. ${r} unofficial places: OpenStreetMap and visitor reports. ${c} open car parks: HDB data and OpenStreetMap. No official list covers all of Singapore, so some areas are missing. No-smoking areas: NEA, NParks and OpenStreetMap. Government data comes from data.gov.sg. Signs on site come first. This app is not made by any government agency.`,
+    src: (m, c, r) => `${m.dsa + m.airport + m.parks + m.sentosa + m.ntu} designated smoking areas: ${m.dsa} on Orchard Road (NEA, ${m.updated}), ${m.airport} at Changi Airport, ${m.parks} in parks (NEA list of 2022), ${m.sentosa} on Sentosa and ${m.ntu} at NTU. ${r} unofficial places: OpenStreetMap and visitor reports. ${c} open car parks: HDB data and OpenStreetMap. No official list covers all of Singapore, so some areas are missing. No-smoking areas: NEA, NParks and OpenStreetMap. Convenience stores and supermarkets: large chains only, and some may have closed (Overture Maps). Government data comes from data.gov.sg. Signs on site come first. This app is not made by any government agency.`,
     tell: 'Report a smoking area', tellTap: 'Tap the exact spot on the map.', tellZoom: 'Zoomed in. Tap the exact spot once more.', wrong: 'Report a problem', fromUser: 'Reported by a visitor',
     repTitle: 'Report a smoking area', probTitle: 'Report a problem', repAt: { gps: 'Location: where you are now (blue dot)', tap: 'Location: the point you tapped (blue dot)' }, repName: 'Name of the place', repNameEg: 'e.g. Beside the east entrance of Lau Pa Sat', repMore: 'Details (optional)', repMoreEg: 'How to find it, whether there is an ashtray or a sign', probWhat: 'What is wrong?',
     prob: { gone: 'The smoking spot is gone', banned: 'There is a no-smoking sign', moved: 'It is in a different place', other: 'Something else' }, repWarn: z => `The app shows this point as "${z}". Report it only if there is a smoking area sign.`, repPrivacy: 'Reports are checked before they go on the map. Please leave out names and contact details.', send: 'Send', sending: 'Sending', close: 'Close',
@@ -82,7 +82,7 @@ const koName = n => places.find(p => p[0] === n)?.[4];
 const refName = () => ref.k === 'gps' ? t('mine') : ref.k === 'tap' ? t('tapped') : (lang === 'ko' && koName(ref.raw) ? `${koName(ref.raw)} (${ref.raw})` : ref.raw);
 const visible = () => spots.filter(s => $('k-' + s.kind).checked);
 
-// ---------- detail squares: buildings, paths, covered walkways, bus stops ----------
+// ---------- detail squares: buildings, paths, covered walkways, bus stops, shops ----------
 const S = 0.03, X0 = 103.59, Y0 = 1.15, MAXCELLS = 12, cells = new Map();
 let have = new Set(), nearData = { type: 'FeatureCollection', features: [] };
 const cellOf = (lng, lat) => [Math.floor((lng - X0) / S + 1e-9), Math.floor((lat - Y0) / S + 1e-9)];
@@ -95,7 +95,8 @@ function decode(d, cx, cy) {
   return { bus, cover, blds, features: [
     ...blds.map(b => f('Polygon', b.rings, b.n ? { k: 'b', n: b.n } : { k: 'b' })),
     f('MultiLineString', d.s.map(line), { k: 'path', c: 1 }), f('MultiLineString', d.p.map(line), { k: 'path', c: 2 }),
-    f('MultiLineString', cover, { k: 'cover' }), f('MultiPoint', bus, { k: 'bus' })] };
+    f('MultiLineString', cover, { k: 'cover' }), f('MultiPoint', bus, { k: 'bus' }),
+    ...(d.m || []).map(([n, x, y]) => f('Point', [(ox + x) / 1e5, (oy + y) / 1e5], { k: 'shop', n }))] };
 }
 async function getCell(x, y) {
   const k = `${x}_${y}`; if (!have.has(k)) return null;
@@ -201,6 +202,10 @@ function style() {
       { id: 'road-name', type: 'symbol', source: 'base', minzoom: 14, filter: k('road'), layout: label(13, { 'symbol-placement': 'line', 'text-field': ['get', 'n'], 'symbol-spacing': 320 }), paint: { ...halo(c.text, 1.6), 'text-opacity': .85 } },
       { id: 'minor-name', type: 'symbol', source: 'minor', minzoom: 15.5, layout: label(12, { 'symbol-placement': 'line', 'text-field': ['get', 'n'] }), paint: { ...halo(c.text, 1.5), 'text-opacity': .75 } },
       { id: 'build-name', type: 'symbol', source: 'near', minzoom: 16, filter: nameFilter(), layout: label(12, { 'text-field': ['get', 'n'], 'text-max-width': 8 }), paint: halo(c.text, 1.4) },
+      // close up, say what the red circles are
+      { id: 'bus-name', type: 'symbol', source: 'near', minzoom: 17.2, filter: k('bus'), layout: label(12, { 'text-field': t('mBus'), 'text-anchor': 'top', 'text-offset': ['interpolate', ['exponential', 2], ['zoom'], 17, ['literal', [0, .9]], 19, ['literal', [0, 3]]] }), paint: halo(c.red, 1.6) },
+      { id: 'fuel-name', type: 'symbol', source: 'bans', minzoom: 16.5, filter: k('fuel'), layout: label(12, { 'text-field': t('mFuel'), 'text-anchor': 'bottom', 'text-offset': [0, -1.2] }), paint: halo(c.red, 1.6) },
+      { id: 'shop', type: 'symbol', source: 'near', minzoom: 16, filter: k('shop'), layout: label(13, { 'icon-image': 'shop', 'icon-allow-overlap': true, 'icon-size': ['interpolate', ['linear'], ['zoom'], 16, .7, 17.5, 1], 'text-field': ['get', 'n'], 'text-optional': true, 'text-offset': [0, .95], 'text-anchor': 'top', 'text-max-width': 8 }), paint: halo(c.text, 1.8) },
       // how far off the GPS may be, to scale
       { id: 'acc', type: 'circle', source: 'acc', paint: { 'circle-color': '#0b57c2', 'circle-opacity': .14, 'circle-stroke-color': '#0b57c2', 'circle-stroke-width': 1, 'circle-stroke-opacity': .5, 'circle-radius': ['interpolate', ['exponential', 2], ['zoom'], 0, ['*', ['get', 'a'], 1.2776e-5], 22, ['*', ['get', 'a'], 53.586]] } },
       { id: 'dots-open', type: 'circle', source: 'spots', maxzoom: 14, filter: ['==', ['get', 'o'], 1], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 1.4, 11, 2.2, 14, 5.5], 'circle-color': '#1668c7', 'circle-stroke-color': '#fff', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 11, 0, 13, 1.2] } },
@@ -228,6 +233,14 @@ function pin(id) {
   }
   return x.getImageData(0, 0, s, s);
 }
+// A shop is a dark dot with a shopping bag. The same drawing is in style.css for the key.
+function bag() {
+  const s = 48, cv = document.createElement('canvas'); cv.width = cv.height = s;
+  const x = cv.getContext('2d', { willReadFrequently: true }); x.scale(s / 24, s / 24);
+  x.fillStyle = '#fff'; x.beginPath(); x.arc(12, 12, 12, 0, 7); x.fill(); x.fillStyle = '#2d3036'; x.beginPath(); x.arc(12, 12, 10.5, 0, 7); x.fill();
+  x.fillStyle = x.strokeStyle = '#fff'; x.fillRect(7, 10.5, 10, 7); x.lineWidth = 1.6; x.beginPath(); x.arc(12, 9.8, 2.6, Math.PI, 0); x.stroke();
+  return x.getImageData(0, 0, s, s);
+}
 function hatch() {
   const s = 24, cv = document.createElement('canvas'); cv.width = cv.height = s;
   const x = cv.getContext('2d', { willReadFrequently: true }); x.strokeStyle = '#d92b20'; x.lineWidth = 3;
@@ -235,11 +248,13 @@ function hatch() {
   return x.getImageData(0, 0, s, s);
 }
 
-let map = null, here = null, flag = null;
+let map = null, here = null, flag = null, touched = false;
+// Close enough for a building and the street around it, about 150 m across. On a big screen no closer than 18, to keep the neighbours in view.
+const close = () => Math.min(18, Math.log2(78271.5 * $('map').clientWidth / 150));
 const island = () => map?.fitBounds(ISLAND, { padding: 10 });
 function startMap() {
   map = new maplibregl.Map({
-    container: 'map', style: style(), ...(ref ? { center: [ref.lng, ref.lat], zoom: isPlace(ref) ? 17 : 14.6 } : { bounds: ISLAND, fitBoundsOptions: { padding: 10 } }),
+    container: 'map', style: style(), ...(ref ? { center: [ref.lng, ref.lat], zoom: isPlace(ref) ? close() : 14.6 } : { bounds: ISLAND, fitBoundsOptions: { padding: 10 } }),
     minZoom: 8.5, maxZoom: 19, maxBounds: [[103.35, 1.0], [104.3, 1.68]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, touchPitch: false,
   });
   map.touchZoomRotate.disableRotation();
@@ -247,6 +262,7 @@ function startMap() {
   map.on('styleimagemissing', e => {
     if (map.hasImage(e.id)) return;
     if (e.id === 'hatch') map.addImage('hatch', hatch(), { pixelRatio: 2 });
+    else if (e.id === 'shop') map.addImage('shop', bag(), { pixelRatio: 2 });
     else if (/^(dsa|rep|open)/.test(e.id)) map.addImage(e.id, pin(e.id), { pixelRatio: 2 });
   });
   const dot = document.createElement('div'); dot.className = 'here';
@@ -265,6 +281,7 @@ function startMap() {
   map.on('mousemove', e => { map.getCanvas().style.cursor = near(e.point) ? 'pointer' : ''; });
   map.on('moveend', loadView); map.on('load', showTarget);
   map.on('dragstart', () => { follow = false; gpsLabel(); });
+  map.on('movestart', e => { if (e.originalEvent) touched = true; });
   const retheme = () => map.setStyle(style());
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
   const themeWatch = new MutationObserver(retheme);
@@ -281,13 +298,28 @@ async function showTarget() {
   const at = ref, b = isPlace(at) ? (await buildingsAt(at).catch(() => []))[0] ?? null : null;
   if (at !== ref) return null;
   target = b; map?.getSource('target')?.setData(targetData()); if (map?.getLayer('build-name')) map.setFilter('build-name', nameFilter());
+  placeHere();
   return b;
+}
+// The top of the building straight above the point: the label stands there and leaves the building itself in view.
+function roofAt(p) {
+  if (!target || !inPoly(p, target.rings)) return p.lat;
+  const r = target.rings[0]; let top = p.lat;
+  for (let i = 1; i < r.length; i++) { const [a, b] = r[i - 1], [c, d] = r[i]; if ((a > p.lng) !== (c > p.lng)) top = Math.max(top, b + (d - b) * (p.lng - a) / (c - a)); }
+  return top;
+}
+// Fill the map with the building b, or with the place itself if its building is not known. The space on top is for the label.
+function frame(b, how) {
+  if (document.querySelector('main').classList.contains('big')) { $('grow').click(); map.resize(); }
+  if (!b) return map.easeTo({ center: [ref.lng, ref.lat], zoom: close(), ...how });
+  const box = new maplibregl.LngLatBounds(); b.rings[0].forEach(c => box.extend(c));
+  map.fitBounds(box, { padding: { top: Math.max(76, Math.min(120, $('map').clientHeight * .28)), bottom: 24, left: 44, right: 24 }, maxZoom: close(), ...how });
 }
 function placeHere() {
   map?.getSource('acc')?.setData(accData()); if (!here) return;
   const p = isPlace(ref);
   if (ref && !p) here.setLngLat([ref.lng, ref.lat]).addTo(map); else here.remove();
-  if (p) { flag.getElement().firstChild.textContent = shortName(); flag.setLngLat([ref.lng, ref.lat]).addTo(map); } else flag.remove();
+  if (p) { flag.getElement().firstChild.textContent = shortName(); flag.setLngLat([ref.lng, roofAt(ref)]).addTo(map); } else flag.remove();
 }
 const refreshPins = () => { map?.getSource('spots')?.setData(spotData()); };
 const markPick = () => { if (map?.getLayer('pick')) map.setFilter('pick', ['==', ['get', 'id'], picked ?? '']); };
@@ -341,12 +373,7 @@ function setRef(r, move = true) {
   tab('near'); draw(); $('panel').scrollTop = 0;
   if (!r) return island();
   const seen = showTarget();
-  if (move && map) seen.then(b => {
-    if (ref !== r) return;
-    if (!b) return isPlace(r) ? map.easeTo({ center: [r.lng, r.lat], zoom: 17 }) : fitNear(r);
-    const box = new maplibregl.LngLatBounds(); b.rings[0].forEach(c => box.extend(c));
-    map.fitBounds(box, { padding: { top: 110, bottom: 50, left: 50, right: 50 }, maxZoom: 17 });
-  });
+  if (move && map) seen.then(b => { if (ref === r) isPlace(r) ? frame(b) : fitNear(r); });
 }
 function fitNear(r) {
   const n = visible().map(s => ({ s, m: metres(r, s) })).sort((a, b) => a.m - b.m).slice(0, 3).filter(x => x.m < 3000);
@@ -540,8 +567,10 @@ $('grow').addEventListener('click', () => { $('grow').setAttribute('aria-expande
 function speak() {
   document.documentElement.lang = lang; document.title = t('title');
   for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t);
+  $('all').innerHTML = t('all'); $('all').setAttribute('aria-label', $('all').textContent);
   $('q').placeholder = t('search'); $('q').setAttribute('aria-label', t('search')); $('map').setAttribute('aria-label', t('title'));
   gpsLabel(); proof(); placeHere();
+  for (const [l, k] of [['bus-name', 'mBus'], ['fuel-name', 'mFuel']]) if (map?.getLayer(l)) map.setLayoutProperty(l, 'text-field', t(k));
   $('r-prob').innerHTML = `<legend>${t('probWhat')}</legend>` + Object.entries(t('prob')).map(([k, v]) => `<label><input type="radio" name="what" value="${k}" required>${v}</label>`).join('');
   $('lang').textContent = lang === 'ko' ? 'EN' : '한국어'; $('lang').lang = lang === 'ko' ? 'en' : 'ko'; growText();
   $('chips').innerHTML = REGIONS.map(([n, en]) => `<button type="button" data-n="${esc(n)}">${esc((lang === 'ko' && koName(n)) || en || n)}</button>`).join('');
@@ -559,8 +588,8 @@ Promise.all(['spots', 'places', 'zones', 'bans', 'tiles/index'].map(n => load(`d
   spots = s.spots; meta = s; places = p; have = new Set(i);
   zones = [...z.features, ...b.features].map(f => ({ k: f.properties.k, polys: f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates }));
   // A place saved by an older version may have an older position.
-  const now = isPlace(ref) && places.find(x => x[0] === ref.raw); if (now) store.set('ref', ref = placeRef(now));
-  speak(); refreshPins(); loadView(); showTarget();
+  const now = isPlace(ref) && places.find(x => x[0] === ref.raw && x[1] === ref.k); if (now) store.set('ref', ref = placeRef(now));
+  speak(); refreshPins(); loadView(); showTarget().then(b => { if (b && !touched) frame(b, { animate: false }); });
   loadReports().catch(e => console.warn('No visitor reports:', e.message));
 }).catch(e => { console.error(e); $('list').innerHTML = `<li class="none">${t('noData')}</li>`; });
 // Pick up live location where it was left, but never trigger the permission question on opening.

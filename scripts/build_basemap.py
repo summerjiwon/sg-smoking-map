@@ -1,6 +1,6 @@
 """Overture parquet (scripts/pull_overture.py) -> docs/data/*.json
 usage: build_basemap.py <parquet dir> <docs/data dir>
-Writes base.json, minor.json, places.json, bans.json, tiles/ (buildings, paths, covered walkways, bus stops in 0.03 degree squares)
+Writes base.json, minor.json, places.json, bans.json, tiles/ (buildings, paths, covered walkways, bus stops, shops in 0.03 degree squares)
 and adds public surface car parks from OpenStreetMap to spots.json. Run fetch_official.py first."""
 import sys, os, re, json, math, shutil, collections, shapely
 from shapely import STRtree
@@ -164,9 +164,10 @@ with open(f'{OUT}/spots.json', 'w') as f: f.write(json.dumps(head)[:-1] + ', "sp
 
 # ---- detail squares ----
 # Compact: coordinates are whole 1e-5 degree steps from the square's corner, the first point absolute and the rest as differences.
-# {"b": [[name or 0, outer ring, holes...]], "s": service roads, "p": paths, "c": covered walkways and bridges, "t": bus stops [x, y, ...]}
+# {"b": [[name or 0, outer ring, holes...]], "s": service roads, "p": paths, "c": covered walkways and bridges, "t": bus stops [x, y, ...],
+#  "m": convenience stores and supermarkets [[chain, x, y]]}
 S, X0, Y0 = .03, 103.59, 1.15
-cell = lambda x, y: (math.floor((x - X0) / S), math.floor((y - Y0) / S)); cells = collections.defaultdict(lambda: {k: [] for k in 'bspct'})
+cell = lambda x, y: (math.floor((x - X0) / S), math.floor((y - Y0) / S)); cells = collections.defaultdict(lambda: {k: [] for k in 'bspctm'})
 def enc(cs, k):
     ox, oy, out, px, py = round((X0 + k[0] * S) * 1e5), round((Y0 + k[1] * S) * 1e5), [], 0, 0
     for c in cs:
@@ -197,6 +198,22 @@ for r in rd('infra', ['class', 'geometry']):
     if r['class'] == 'bus_stop':
         p = G(r).centroid; k = cell(p.x, p.y)
         if sg.contains(p): cells[k]['t'] += [round((p.x - X0 - k[0] * S) * 1e5), round((p.y - Y0 - k[1] * S) * 1e5)]
+# Shops: big chains only. The data still lists many restaurants and single shops that closed years ago.
+CHAINS = {'7-Eleven': r'(7[- ]?eleven|7-11|seven-eleven)\b', 'Cheers': r'cheers$', 'Choices': r'choices\b', 'FairPrice': r'(ntuc )?fair ?price\b(?! (hub|travel))', 'CS Fresh': r'cs fresh\b', 'Cold Storage': r'cold storage\b',
+          'Giant': r'giant( super| express| hyper| singapore| -|$)', 'Sheng Siong': r'sheng ?siong\b', 'Prime Supermarket': r'prime super', 'Don Don Donki': r'don don donki\b'}
+found, shops = [], []
+for r in rd('place', ['names', 'basic_category', 'confidence', 'geometry', 'operating_status', 'sources', 'addresses']):
+    n = (r['names'] or {}).get('primary') or ''; c = next((c for c, x in CHAINS.items() if re.match(x, n, re.I)), None)
+    if not c or (r['confidence'] or 0) < .75 or r['operating_status'] not in (None, 'open') or r['basic_category'] not in ('convenience_store', 'food_and_beverage_store', 'shopping', 'discount_store', 'department_store'): continue
+    if 'jcube' in f"{n} {r['addresses']}".lower(): continue  # this mall closed in 2023
+    p = shapely.from_wkb(r['geometry'])
+    if sg.contains(p): found.append((r['sources'][0]['dataset'] != 'AllThePlaces', -r['confidence'], c, p.x, p.y))
+# The same shop is often listed twice: keep the one from the chain's own store list, then the most certain one.
+for _, _, c, x, y in sorted(found):
+    near = .0004 if c in ('7-Eleven', 'Cheers', 'Choices') else .001
+    if any(c == d and math.hypot(x - u, y - v) < near for d, u, v in shops): continue
+    shops.append((c, x, y)); k = cell(x, y); cells[k]['m'].append([c, round((x - X0 - k[0] * S) * 1e5), round((y - Y0 - k[1] * S) * 1e5)])
+print('shops', len(found), '->', len(shops), collections.Counter(s[0] for s in shops))
 shutil.rmtree(f'{OUT}/tiles', ignore_errors=True); os.makedirs(f'{OUT}/tiles'); tot = []
 for (x, y), c in cells.items():
     path = f'{OUT}/tiles/{x}_{y}.json'

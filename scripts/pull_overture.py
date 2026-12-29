@@ -29,7 +29,7 @@ def one(k,cols):
         except OSError as e: err=e; time.sleep(2*(a+1))
     raise err
 common=['id','geometry','bbox','names','subtype','class']
-T={'divarea':('theme=divisions/type=division_area',['id','geometry','bbox','names','subtype','class','country','is_land','is_territorial']),'segment':('theme=transportation/type=segment',common+['road_flags']),'infra':('theme=base/type=infrastructure',common+['source_tags']),'water':('theme=base/type=water',common),'landuse':('theme=base/type=land_use',common),'land':('theme=base/type=land',common),'building':('theme=buildings/type=building',common),'place':('theme=places/type=place',['id','geometry','bbox','names','categories','basic_category','taxonomy','confidence'])}
+T={'divarea':('theme=divisions/type=division_area',['id','geometry','bbox','names','subtype','class','country','is_land','is_territorial']),'segment':('theme=transportation/type=segment',common+['road_flags']),'infra':('theme=base/type=infrastructure',common+['source_tags']),'water':('theme=base/type=water',common),'landuse':('theme=base/type=land_use',common),'land':('theme=base/type=land',common),'building':('theme=buildings/type=building',common),'place':('theme=places/type=place',['id','geometry','bbox','names','basic_category','confidence','operating_status','sources','addresses'])}
 for n in sys.argv[1:]:
     t,cols=T[n]; t0=time.time(); ks=files(t)
     with cf.ThreadPoolExecutor(12) as ex: r=[x for x in ex.map(lambda k:one(k,cols),ks) if x is not None and x.num_rows]
