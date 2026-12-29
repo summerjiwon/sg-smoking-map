@@ -1,4 +1,6 @@
 [
  {"id":"r-peninsula","name":"Peninsula Excelsior Hotel","ko":"호텔 옆 흡연 코너","en":"Smoking corner by the hotel","lat":1.29173,"lng":103.85032},
- {"id":"r-doubletree-rq","approx":3,"name":"DoubleTree smoking area","ko":"호텔 야외 흡연구역 (위치는 프런트에 문의)","en":"Hotel's outdoor smoking area (ask the front desk where)","lat":1.28819,"lng":103.83738,"url":"https://www.hilton.com/en/hotels/sindidi-doubletree-singapore-robertson-quay/hotel-info/"}
+ {"id":"r-doubletree-rq","approx":3,"name":"DoubleTree smoking area","ko":"호텔 야외 흡연구역 (위치는 프런트에 문의)","en":"Hotel's outdoor smoking area (ask the front desk where)","lat":1.28819,"lng":103.83738,"url":"https://www.hilton.com/en/hotels/sindidi-doubletree-singapore-robertson-quay/hotel-info/"},
+ {"id":"r-tekka","approx":5,"name":"Tekka Centre smoking point","ko":"2023년에 다시 열면서 만든 흡연 지점","en":"Smoking point added when the centre reopened in 2023","lat":1.30635,"lng":103.85068,"url":"https://mothership.sg/2023/10/tekka-market-reopens/"},
+ {"id":"r-mbs-tower1","approx":4,"name":"Marina Bay Sands, behind Tower 1","ko":"방문 후기에 나온 야외 흡연구역","en":"Outdoor smoking area mentioned by visitors","lat":1.28246,"lng":103.86049}
 ]

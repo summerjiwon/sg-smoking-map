@@ -41,16 +41,19 @@
     </div>
 
     <div id="p-near" role="tabpanel" aria-labelledby="t-near">
-      <div id="regions"><h2 data-t="where">어디에서 찾을까요?</h2><p data-t="whereHelp"></p><div id="chips"></div></div>
+      <div id="regions"><h2 data-t="where">어디에서 찾을까요?</h2><p data-t="whereHelp"></p><p id="gist"></p><div id="chips"></div></div>
       <div id="place" hidden></div>
-      <p class="from" id="from" hidden></p>
       <p id="verdict" hidden></p>
+      <div id="links" class="act" hidden></div>
+      <p class="from" id="from" hidden></p>
       <button id="tell" type="button" data-t="tell">흡연구역 제보하기</button>
       <fieldset id="kinds"><legend data-t="legend">지도에 표시</legend>
         <label><input id="k-official" type="checkbox" checked><i class="sw dsa"></i><span data-t="kOfficial"></span></label>
         <label><input id="k-open" type="checkbox"><i class="sw open">P</i><span data-t="kOpen"></span></label>
         <label><input id="k-reported" type="checkbox" checked><i class="sw rep"></i><span data-t="kReported"></span></label>
         <span class="key"><i class="sw ban"></i><span data-t="kBan"></span></span>
+        <span class="key"><i class="sw out"></i><span data-t="kOut"></span></span>
+        <span class="key"><i class="sw exit">A</i><span data-t="kExit"></span></span>
         <span class="key"><i class="sw shop"></i><span data-t="kShop"></span></span>
       </fieldset>
       <ol id="list"></ol>
@@ -69,14 +72,16 @@
           <li>야외 지상 주차장, 주차 빌딩의 지붕 없는 옥상층</li>
           <li>자기 집 안</li>
         </ul>
+        <p>길가 쓰레기통 중에는 재떨이가 달린 것이 많습니다. 환경청은 이런 쓰레기통을 버스 정류장에서 5m 넘게 떨어진 곳에 둡니다.</p>
         <p>오차드로드 금연구역 안에서는 지정 흡연구역만 됩니다. 건물주나 관리자가 따로 금연으로 정한 곳도 있으니 현장 표지판을 먼저 확인하세요.</p>
         <h2>피우면 안 되는 곳</h2>
         <ul class="no">
+          <li>식당과 푸드센터. 야외 자리도 승인된 흡연 코너에서만 가능</li>
           <li>실내와 대중교통 안. 아파트 복도, 계단, 엘리베이터, 1층 공용공간(void deck) 포함</li>
           <li>상가와 사무실 등 건물의 출입구, 창문, 환기구에서 5m 이내</li>
           <li>버스 정류장과 반경 5m 이내, 버스 터미널</li>
           <li>지붕 있는 보행로, 육교, 지하보도, 지붕 있는 승하차장</li>
-          <li>공원, 정원, 자연보호구역, 저수지, 놀이터, 운동 공간</li>
+          <li>공원, 정원, 공원을 잇는 산책로(park connector), 자연보호구역, 저수지, 놀이터, 운동 공간</li>
           <li>창이, 이스트코스트, 웨스트코스트, 셈바왕, 파시르리스, 코니아일랜드, 풍골, 실로소, 팔라완, 탄종 해변</li>
           <li>학교와 주변 5m 이내, 병원 부지 전체, 커뮤니티센터, 경기장</li>
           <li>수영장과 주변 5m 이내, 페리 터미널, 줄 서는 곳, 화장실</li>
@@ -100,14 +105,16 @@
           <li>Surface car parks and the uncovered top deck of multi-storey car parks</li>
           <li>Inside your own home</li>
         </ul>
+        <p>Many street bins have an ashtray. NEA places these bins more than 5m from bus stops.</p>
         <p>Inside the Orchard Road No Smoking Zone, only DSAs are allowed. Owners can add their own no-smoking rules, so check the signs around you first.</p>
         <h2>Where you cannot smoke</h2>
         <ul class="no">
+          <li>Eateries and food centres, outdoor seats included, except in an approved smoking corner</li>
           <li>Indoors and on public transport, including corridors, stairwells, lifts and void decks of housing blocks</li>
           <li>Within 5m of entrances, windows and ventilation intakes of commercial and public buildings</li>
           <li>Bus stops and anywhere within 5m of them, bus interchanges</li>
           <li>Covered walkways, overhead bridges, underpasses, sheltered pick-up points</li>
-          <li>Parks, gardens, nature reserves, reservoirs, playgrounds and exercise areas</li>
+          <li>Parks, gardens, park connectors, nature reserves, reservoirs, playgrounds and exercise areas</li>
           <li>Changi, East Coast, West Coast, Sembawang, Pasir Ris, Coney Island, Punggol, Siloso, Palawan and Tanjong beaches</li>
           <li>Schools and within 5m of them, hospital grounds, community centres, sports stadiums</li>
           <li>Swimming pools and within 5m of them, ferry terminals, queues, toilets</li>
@@ -124,6 +131,9 @@
       <ul class="links">
         <li><a href="https://www.nea.gov.sg/service-and-information/smoking-prohibition/where-you-can-cant-smoke-singapore">NEA: Where you can &amp; cannot smoke</a></li>
         <li><a href="https://www.nea.gov.sg/media/news/news/index/enforcement-action-to-be-taken-against-those-smoking-at-newly-prohibited-places-from-1-october-2022">NEA: Parks and beaches with designated smoking areas</a></li>
+        <li><a href="https://www.nea.gov.sg/media/news/news/index/extension-of-smoking-prohibition-to-more-public-parks-and-gardens-abc-waters-and-10-recreational-beaches-from-1-july-2022">NEA: List of parks, waterways and park connectors</a></li>
+        <li><a href="https://www.nea.gov.sg/media/replies-to-readers-letters/smokers-urged-to-be-socially-responsible-when-smoking-in-public-places">NEA: Bins with ashtrays (May 2024)</a></li>
+        <li><a href="https://www.nea.gov.sg/media/replies-to-readers-letters/smoking-corners-at-hawker-centres-and-coffeeshops-will-continue-to-decrease">NEA: Smoking corners at eateries (May 2026)</a></li>
         <li><a href="https://www.changiairport.com/en/airport-guide/facilities-and-services/smoking-areas.html">Changi Airport: Smoking areas</a></li>
         <li><a href="https://www.sentosa.com.sg/en/smoking-prohibition-at-sentosa-beaches/">Sentosa: Designated smoking areas</a></li>
         <li><a href="https://www.ntu.edu.sg/life-at-ntu/health-and-safety/policies/prohibition-of-smoking-on-ntu-campus-policy">NTU: Designated smoking areas</a></li>

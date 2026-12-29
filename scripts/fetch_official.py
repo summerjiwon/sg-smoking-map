@@ -62,8 +62,8 @@ for r in json.load(open(os.path.join(ROOT, 'scripts', 'osm_smoking.json'))):
     if orchard.contains(shapely.Point(r['lng'], r['lat'])) or min(metres(r, s) for s in spots if s['kind'] == 'official' and not s.get('approx')) < 60: continue
     if any(metres(r, s) < 600 for s in spots if s['id'].startswith('a-t')): continue
     by = min(sure, key=lambda p: metres(r, {'lat': p[2], 'lng': p[3]}))[0]
-    name, ko, en = (r['name'], '흡연석이 있다고 등록된 식당', 'Eatery listed with a smoking corner') if r['t'] == 'eat' else (r['name'] or f'Near {by}', '지도 사용자가 등록한 흡연구역', 'Smoking area added by map users')
-    spots.append({'id': r['id'], 'kind': 'reported', 'osm': 1, 'name': name, 'ko': ko, 'en': en, 'lat': r['lat'], 'lng': r['lng']})
+    ko, en = {'eat': ('흡연석이 있다고 등록된 식당', 'Eatery listed with a smoking corner'), 'hotel': ('흡연구역이 있다고 등록된 호텔', 'Hotel listed with a smoking area'), 'area': ('지도 사용자가 등록한 흡연구역', 'Smoking area added by map users')}[r['t']]
+    spots.append({'id': r['id'], 'kind': 'reported', 'osm': r['t'], 'y': r['y'], 'name': r['name'] or f'Near {by}', 'ko': ko, 'en': en, 'lat': r['lat'], 'lng': r['lng']})
 # NEA lists surface car parks and the uncovered top deck of multi-storey car parks, outside the Orchard Road zone, as places where smoking is allowed.
 ban = shapely.union_all([shape(z['geometry']) for z in zs]); shapely.prepare(ban)
 tf = Transformer.from_crs(3414, 4326, always_xy=True); seen = set(); skipped = 0
