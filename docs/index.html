@@ -25,16 +25,25 @@
 </header>
 
 <main>
+  <div class="stage">
+  <div id="g-now" role="status" hidden></div>
   <div class="mapbox">
     <div id="map" role="application"></div>
     <button id="all" type="button"><i>싱가포르 </i>전체</button>
+    <p id="credit" hidden><img src="https://www.onemap.gov.sg/web-assets/images/logo/om_logo.png" alt=""> <a href="https://www.onemap.gov.sg/" target="_blank" rel="noopener noreferrer">OneMap</a> &copy; contributors | <a href="https://www.sla.gov.sg/" target="_blank" rel="noopener noreferrer">Singapore Land Authority</a></p>
     <p id="toast" role="status" hidden></p>
+  </div>
+  <div id="g-bar" hidden>
+    <p id="g-left"></p><p id="g-rule"></p>
+    <div><button id="g-prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="g-next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button id="g-view" type="button"></button><button id="g-stop" type="button"></button></div>
+  </div>
   </div>
 
   <section id="panel">
     <div class="bar">
       <div role="tablist">
         <button role="tab" id="t-near" aria-controls="p-near" aria-selected="true" data-t="tabNear">가까운 곳</button>
+        <button role="tab" id="t-go" aria-controls="p-go" aria-selected="false" tabindex="-1" data-t="tabGo">길찾기</button>
         <button role="tab" id="t-rule" aria-controls="p-rule" aria-selected="false" tabindex="-1" data-t="tabRule">흡연 규칙</button>
       </div>
       <button id="grow" type="button" aria-expanded="false"></button>
@@ -45,6 +54,7 @@
       <div id="place" hidden></div>
       <p id="verdict" hidden></p>
       <div id="links" class="act" hidden></div>
+      <details id="ride" hidden></details>
       <p class="from" id="from" hidden></p>
       <button id="tell" type="button" data-t="tell">흡연구역 제보하기</button>
       <fieldset id="kinds"><legend data-t="legend">지도에 표시</legend>
@@ -59,6 +69,19 @@
       <ol id="list"></ol>
       <button id="more" type="button" hidden data-t="more">더 보기</button>
       <p class="src" id="src"></p>
+    </div>
+
+    <div id="p-go" role="tabpanel" aria-labelledby="t-go" hidden>
+      <div class="ends">
+        <button type="button" id="e-from" data-end="from"><small data-t="endFrom"></small><b></b></button>
+        <button type="button" id="e-to" data-end="to"><small data-t="endTo"></small><b></b></button>
+        <button type="button" id="swap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg></button>
+      </div>
+      <div id="go-ask" hidden><p></p><button type="button" id="go-gps" data-t="useGps"></button></div>
+      <div id="modes" hidden></div>
+      <div id="plans"></div>
+      <div id="leave" hidden><label for="w-at" data-t="leave"></label><input id="w-at" type="datetime-local"><button type="button" id="w-now" data-t="leaveNow"></button></div>
+      <div id="steps"></div>
     </div>
 
     <div id="p-rule" role="tabpanel" aria-labelledby="t-rule" hidden>

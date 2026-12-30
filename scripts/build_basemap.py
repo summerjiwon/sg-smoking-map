@@ -2,13 +2,14 @@
 usage: build_basemap.py <parquet dir> <docs/data dir> [folder with already downloaded <dataset id>.geojson files]
 Writes base.json, minor.json, places.json, bans.json, tiles/ (buildings, paths, covered walkways, bus stops, shops, station exits in 0.03 degree squares)
 and adds public surface car parks from OpenStreetMap to spots.json. Run fetch_official.py first."""
-import sys, os, re, json, math, shutil, collections, unicodedata, urllib.request, shapely
+import sys, os, re, json, math, shutil, collections, multiprocessing, unicodedata, urllib.request, shapely
 from shapely import STRtree
 from shapely.geometry import box, mapping, shape
 from shapely.ops import linemerge, unary_union, substring
 import pyarrow.parquet as pq
 SRC, OUT = sys.argv[1:3]
 HAWKERS, EXITS, TRAILS = 'd_4a086da0a5553be1d89383cd90d07ecd', 'd_b39d3a0871985372d7e1637193335da5', 'd_a69ef89737379f231d2ae93fd1c5707f'
+LANES, STOPS, NATIONAL = 'd_fa71cc0c433275f4d2b0133358cc4fbf', 'd_3f172c6feb3f4f92a2f47d93eed2908a', 'd_29f066d67df3eae91df8a42f443863c8'
 def gov(i):
     if len(sys.argv) > 3: return json.load(open(f'{sys.argv[3]}/{i}.geojson'))['features']
     url = json.load(urllib.request.urlopen(f'https://api-open.data.gov.sg/v1/public/api/datasets/{i}/poll-download'))['data']['url']
@@ -95,6 +96,9 @@ for r in rd('infra', ['names', 'class', 'source_tags', 'geometry']):
     p = G(r).centroid
     if not sg.contains(p) or p.distance(doors) > .003: continue
     seen.add(n); base.append(feat(p, k='mrt', n=n)); places.append([n, 'mrt', round(p.y, 5), round(p.x, 5)])
+# Opened on 26 December 2026 and not on that list yet. The positions are from OneMap.
+for n, la, ln in (('Bedok South', 1.31668, 103.94932), ('Sungei Bedok', 1.3204, 103.95719), ('Xilin', 1.32891, 103.96491)):
+    if n not in seen: seen.add(n); base.append(feat(shapely.Point(ln, la), k='mrt', n=n)); places.append([n, 'mrt', la, ln])
 CAT = {'shopping_mall': 'mall', 'hotel': 'hotel'}
 pk = []
 for r in rd('place', ['names', 'basic_category', 'confidence', 'geometry']):
@@ -157,6 +161,9 @@ for p in places:
     # The app writes the names of these places itself, in Korean too, so their building does not need a second label.
     if hit and (len(p) > 4 or p[1] in ('spot', 'food')): own.update([hit[0], *same])
     p[0] = SHOWN.get(p[0], p[0])
+CODES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mrt_codes.json')))  # from the search of OneMap, without the lines that are still being built
+for p in places:
+    if p[1] == 'mrt': p += [''] * (5 - len(p)) + [CODES[p[0]]]
 print('places moved into their building', dict(moved))
 with open(f'{OUT}/places.json', 'w') as f: f.write('[\n' + ',\n'.join(json.dumps(p, ensure_ascii=False) for p in places) + '\n]')
 print('places', collections.Counter(p[1] for p in places))
@@ -189,6 +196,11 @@ for k, l in more.items():
         if sum(g.area for g, _ in own_) * 1.236e10 > 600: bans.append(feat(fix(q, 2e-5), k=k, n=max(own_, key=lambda x: (bool(x[1]), x[0].area))[1] or None))
 for r in rd('landuse', ['geometry', 'names']):
     if nm(r) == 'University Town': bans.append(feat(fix(polys(G(r)).buffer(4.5e-5, quad_segs=2), 2e-5), k='school', n='NUS University Town'))
+# Parks on the official map of Singapore that are still missing. It also counts all of Pulau Ubin as one.
+national = [(x['properties']['FOLDERPATH'][7:], (x['properties'].get('NAME') or '').strip(), shapely.make_valid(shapely.force_2d(shape(x['geometry'])))) for x in gov(NATIONAL) if x['geometry']]
+have = unary_union([nparks] + [shapely.make_valid(shape(b['geometry'])) for b in bans if b['properties']['k'] in ('park', 'water')])
+for k, n, g in national:
+    if k == 'Parks_NaturalReserve' and g.area * 1.236e10 < 1e6 and n not in ('OPEN SPACE', 'CHANGI POINT FERRY TERMINAL') and sg.intersects(g) and g.difference(have).area > .4 * g.area: bans.append(feat(fix(polys(g), 2e-5), k='park', n=n.title()))
 # Park connectors and the round-island route, from the National Parks Board: the paths between the parks are smoke-free too.
 green = unary_union([nparks] + [shapely.make_valid(shape(b['geometry'])) for b in bans if b['properties']['k'] == 'park']).buffer(2e-5); shapely.prepare(green); trail = collections.defaultdict(list)
 for f in gov(TRAILS): trail[re.sub(r'\s+', ' ', f['properties']['PARK']).strip()].append(shape(f['geometry']))
@@ -201,7 +213,9 @@ sand = [(polys(G(r)), nm(r) or '') for r in rd('land', ['geometry', 'class', 'na
 known = unary_union([green.buffer(6e-4)] + [g.buffer(3e-3) for g, n in sand if re.match('(Siloso|Palawan|Tanjong) Beach', n)]).difference(unary_union([box(103.94, 1.397, 104.02, 1.44), box(103.6, 1.1, 104.1, 1.237)])); shapely.prepare(known)  # not Pulau Ubin and the southern islands
 bans += [feat(fix(g, 1e-5), k='beach', n=n) for g, n in sand if sg.buffer(1e-3).intersects(g) and known.intersects(g) and green.intersection(g).area < .9 * g.area]
 # Rivers and canals on the ABC Waters list that no park or park connector covers
-for n, l in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'abc_waters.json')))['sites']: bans.append(feat(fix(shapely.LineString(l).buffer(1.3e-4, quad_segs=2), 1e-5), k='water', n=n))
+MORE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'abc_waters.json')))
+for n, l in MORE['sites']: bans.append(feat(fix(shapely.LineString(l).buffer(1.3e-4, quad_segs=2), 1e-5), k='water', n=n))
+for n, k, l in MORE['shapes']: bans.append(feat(shapely.make_valid(shapely.Polygon(l)), k=k, n=n))
 # Bus interchanges, and the ferry terminals that NEA names
 for r in rd('infra', ['geometry', 'class', 'names']):
     g = polys(G(r)) if r['class'] in ('bus_station', 'ferry_terminal') else None
@@ -236,10 +250,10 @@ with open(f'{OUT}/spots.json', 'w') as f: f.write(json.dumps(head)[:-1] + ', "sp
 
 # ---- detail squares ----
 # Compact: coordinates are whole 1e-5 degree steps from the square's corner, the first point absolute and the rest as differences.
-# {"b": [[name or 0, outer ring, holes...]], "s": service roads, "p": paths, "c": covered walkways and bridges, "t": bus stops [x, y, ...],
-#  "m": convenience stores and supermarkets [[chain, x, y]], "x": station exits [[letter, x, y]], "l": land [[outer ring, holes...]], "n": ground without the "generally allowed" colour, likewise}
+# {"b": [[name or 0, outer ring, holes...]], "s": service roads, "p": paths, "c": covered walkways and bridges, "t": bus stops [[x, y, stop code, name, bus numbers, and x, y of the second place if the sources disagree]],
+#  "m": convenience stores and supermarkets [[chain, x, y]], "x": station exits [[letter, x, y]], "y": the yellow ground, where smoking in the open is generally allowed [[outer ring, holes...]]}
 S, X0, Y0 = .03, 103.59, 1.15
-cell = lambda x, y: (math.floor((x - X0) / S), math.floor((y - Y0) / S)); cells = collections.defaultdict(lambda: {k: [] for k in 'bspctmxln'})
+cell = lambda x, y: (math.floor((x - X0) / S), math.floor((y - Y0) / S)); cells = collections.defaultdict(lambda: {k: [] for k in 'bspctmxy'})
 def enc(cs, k):
     ox, oy, out, px, py = round((X0 + k[0] * S) * 1e5), round((Y0 + k[1] * S) * 1e5), [], 0, 0
     for c in cs:
@@ -280,10 +294,20 @@ def lines(gs, key):
         u = unary_union(v); u = (linemerge(u) if u.geom_type == 'MultiLineString' else u).simplify(1.5e-5)
         cells[k][key] += [e for e in (enc(q.coords, k) for q in getattr(u, 'geoms', [u])) if len(e) >= 4]
 lines([g for c, g in paths if c == 'service'], 's'); lines([g for c, g in paths if c != 'service'], 'p'); lines(cover, 'c')
-for r in rd('infra', ['class', 'geometry']):
+M = 1 / 111000  # one metre
+# Bus stops: the place from the official list, the name and the buses from OpenStreetMap. Stops without a code are private ones.
+# OneMap draws the stops where the official list has them. Where OpenStreetMap has one more than 8 m away, that place is kept as well, only to keep smokers away from it.
+stops, known, private = [], {}, []
+for r in rd('infra', ['class', 'geometry', 'names', 'source_tags']):
     if r['class'] == 'bus_stop':
-        p = G(r).centroid; k = cell(p.x, p.y)
-        if sg.contains(p): cells[k]['t'] += [round((p.x - X0 - k[0] * S) * 1e5), round((p.y - Y0 - k[1] * S) * 1e5)]
+        t = dict(r['source_tags'] or []); nos = [n for n in re.split(r'[;,\s]+', t.get('route_ref', '')) if n]; old = known.get(t.get('ref'), ('', []))
+        if t.get('ref'): known[t['ref']] = (nm(r) or old[0], list({*old[1], *nos}), G(r).centroid)
+        else: private.append((G(r).centroid, '', nm(r) or '', nos, None))
+for f in gov(STOPS):
+    c = f['properties']['BUS_STOP_NUM']; p = shapely.Point(f['geometry']['coordinates'][:2]); n, nos, q = known.get(c, ('', [], p)); stops.append((p, c, n, nos, q if 8 * M < p.distance(q) < 150 * M else None))
+lta = shapely.MultiPoint([p for p, *_ in stops]); stops = [s for s in stops + [s for s in private if s[0].distance(lta) > 1.5e-4] if sg.contains(s[0])]
+for p, c, n, nos, q in stops:
+    k = cell(p.x, p.y); cells[k]['t'].append([round((p.x - X0 - k[0] * S) * 1e5), round((p.y - Y0 - k[1] * S) * 1e5), c, n, ','.join(sorted(nos, key=lambda n: (int(re.sub(r'\D', '', n) or 0), n))), *([round((q.x - X0 - k[0] * S) * 1e5), round((q.y - Y0 - k[1] * S) * 1e5)] if q else [])])
 for f in exits:
     (x, y), k = f['geometry']['coordinates'][:2], None; k = cell(x, y)
     cells[k]['x'].append([re.sub(r'^Exit\s*', '', f['properties']['EXIT_CODE'], flags=re.I), round((x - X0 - k[0] * S) * 1e5), round((y - Y0 - k[1] * S) * 1e5)])
@@ -297,15 +321,31 @@ shut += [g for g, _ in sand] + [polys(G(r)).buffer(1.1e-4, quad_segs=2) for r in
 shut += [polys(G(r)) for r in rd('infra', ['geometry', 'class']) if r['class'] in ('ferry_terminal', 'airport', 'international_airport', 'military_airport', 'regional_airport', 'heliport', 'runway', 'apron', 'taxiway')]
 # small gaps between no-smoking areas
 shut += [shapely.Polygon(h) for p in getattr(banned.buffer(4e-5), 'geoms', [banned.buffer(4e-5)]) for h in p.interiors if shapely.Polygon(h).area < 2.5e-7]
-shut = [g for g in shut if g is not None and g.area > 4e-9 and sg.intersects(g)]; st = STRtree(shut)
-for x in range(17):
-    for y in range(11):
-        b = box(X0 + x * S, Y0 + y * S, X0 + (x + 1) * S, Y0 + (y + 1) * S); hit = [shut[i].intersection(b) for i in st.query(b, 'intersects')]
-        if not any(cells[x, y].values()): del cells[x, y]; continue
-        for key, u in (('l', polys(main.intersection(b))), ('n', polys(unary_union(hit)) if hit else None)):
-            u = u and fix(u, 2e-5)
-            for q in getattr(u, 'geoms', [u]) if u else []:
-                if q.geom_type == 'Polygon' and q.area > 4e-9: cells[x, y][key].append([e for e in (enc(ring.coords, (x, y)) for ring in [q.exterior, *q.interiors]) if len(e) >= 8])
+# Also none on parks, woods and water, in no-smoking areas, 5 m (6 m here, because the shapes are rounded afterwards) around buildings and station exits, 10 m around the point of a bus stop (its shelter is about 10 m long), under covered walkways, on park connectors and on the roads themselves.
+WIDE = {1: 15, 2: 13, 3: 13, 4: 10, 5: 9, 6: 6.5}  # metres
+shut += [shapely.make_valid(shape(f['geometry'])) for f in base if f['properties']['k'] in ('park', 'wood', 'water')] + [shapely.make_valid(shape(f['geometry'])) for f in off + bans if f['properties']['k'] != 'pcn']
+shut += [shape(f['geometry']).buffer(3 * M, quad_segs=2) for f in bans if f['properties']['k'] == 'pcn'] + [g.buffer(2.5 * M, cap_style='flat') for g in cover]
+shut += [g.buffer(2 * M, quad_segs=2) for k, _, g in national if k in ('Hydrographic', 'Airport_Runway')] + [g for k, _, g in national if k == 'Parks_NaturalReserve' and g.area * 1.236e10 < 1e6]
+shut += [p.buffer(10 * M, quad_segs=2) for s in stops for p in (s[0], s[4]) if p] + [p.buffer(6 * M, quad_segs=2) for p in doors.geoms] + [g.buffer(6 * M, quad_segs=2) for g, _ in blds]
+# The road surface: the official lane markings, and the roads of the map for streets without any. Markings in tunnels do not count.
+streets = [(q, f['properties']) for f in base + minor if f['properties']['k'] in ('road', 'minor') for g in [shape(f['geometry'])] for q in getattr(g, 'geoms', [g])]
+marks = shapely.simplify(shapely.get_parts([shape(f['geometry']) for f in gov(LANES) if f['geometry']]), 4e-6); marks = marks[shapely.get_type_id(marks) == 1]
+beside = lambda under: set(STRtree([g for g, p in streets if bool(p.get('u')) == under]).query(shapely.line_interpolate_point(marks, .5, normalized=True), 'dwithin', 9e-5)[0].tolist())
+hidden = beside(True) - beside(False); print('lane markings', len(marks), 'in tunnels', len(hidden))
+lane = [g.buffer(WIDE[p['c']] / 2 * M, quad_segs=2) for g, p in streets if not p.get('u')] + list(shapely.buffer(marks[[i for i in range(len(marks)) if i not in hidden]], 1.8 * M, quad_segs=1, cap_style='square'))
+shut = [g for g in shut if g is not None and g.area > 4e-9 and sg.intersects(g)]; st = STRtree(shut); lt = STRtree(lane)
+def yellow(xy):
+    x, y = xy; b = box(X0 + x * S, Y0 + y * S, X0 + (x + 1) * S, Y0 + (y + 1) * S); wide = b.buffer(3e-4); land = main.intersection(b)
+    if land.is_empty: return xy, []
+    # strips up to 14 m wide between roads are road too, like the middle between the two directions
+    road = unary_union([lane[i] for i in lt.query(wide, 'intersects')]).buffer(7 * M, quad_segs=2).buffer(-7 * M, quad_segs=2)
+    u = land.difference(unary_union([shapely.make_valid(shut[i].intersection(wide)) for i in st.query(b, 'intersects')] + [road]))
+    # nothing narrower than 2 m
+    u = fix(u.buffer(-1 * M).buffer(1 * M, quad_segs=1), 1.2e-5)
+    return xy, [[e for e in (enc(ring.coords, xy) for ring in [q.exterior, *q.interiors]) if len(e) >= 8] for q in getattr(u, 'geoms', [u]) if q.geom_type == 'Polygon' and q.area * 1.236e10 > 20] if u is not None else []
+for k in [k for k, c in cells.items() if not any(c.values())]: del cells[k]
+with multiprocessing.get_context('fork').Pool() as pool:
+    for k, v in pool.imap_unordered(yellow, sorted(cells, key=lambda k: -len(cells[k]['b']))): cells[k]['y'] = v
 # Shops: big chains only. The data still lists many restaurants and single shops that closed years ago.
 CHAINS = {'7-Eleven': r'(7[- ]?eleven|7-11|seven-eleven)\b', 'Cheers': r'cheers$', 'Choices': r'choices\b', 'FairPrice': r'(ntuc )?fair ?price\b(?! (hub|travel))', 'CS Fresh': r'cs fresh\b', 'Cold Storage': r'cold storage\b',
           'Giant': r'giant( super| express| hyper| singapore| -|$)', 'Sheng Siong': r'sheng ?siong\b', 'Prime Supermarket': r'prime super', 'Don Don Donki': r'don don donki\b'}
@@ -328,4 +368,4 @@ for (x, y), c in cells.items():
     with open(path, 'w') as f: f.write('{' + ',\n'.join(f'"{k}":' + json.dumps(v, ensure_ascii=False, separators=(',', ':')) for k, v in c.items()) + '}')
     tot.append(os.path.getsize(path))
 json.dump(sorted(f'{x}_{y}' for x, y in cells), open(f'{OUT}/tiles/index.json', 'w'))
-print('tiles', len(cells), sum(tot) // 1024, 'KB, largest', max(tot) // 1024, 'KB; buildings', sum(len(c['b']) for c in cells.values()), 'bus stops', sum(len(c['t']) // 2 for c in cells.values()))
+print('tiles', len(cells), sum(tot) // 1024, 'KB, largest', max(tot) // 1024, 'KB; buildings', sum(len(c['b']) for c in cells.values()), 'bus stops', sum(len(c['t']) for c in cells.values()))
